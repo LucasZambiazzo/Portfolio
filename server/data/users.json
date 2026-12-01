@@ -1,0 +1,47 @@
+[
+  {
+    "id": "usr-1001",
+    "name": "Lucas Zambiazzo",
+    "email": "lucas@neptune.com",
+    "passwordHash": "neptune123",
+    "phone": "+54 9 336 431-2691",
+    "dni": "42.850.192",
+    "address": "Av. Savio 450",
+    "city": "San Nicolás de los Arroyos",
+    "postalCode": "2900",
+    "role": "admin",
+    "vipMember": true,
+    "vipCoupon": "NEPTUNE10",
+    "createdAt": "2026-10-15T14:20:00.000Z"
+  },
+  {
+    "id": "usr-admin",
+    "name": "Administrador Neptune™",
+    "email": "admin@neptune.com",
+    "passwordHash": "admin123",
+    "phone": "+54 9 336 431-2691",
+    "dni": "30-71549201-9",
+    "address": "Galería Central Local 08",
+    "city": "San Nicolás de los Arroyos",
+    "postalCode": "2900",
+    "role": "admin",
+    "vipMember": true,
+    "vipCoupon": "NEPTUNE10",
+    "createdAt": "2026-10-01T10:00:00.000Z"
+  },
+  {
+    "id": "usr-1002",
+    "name": "Mateo Fernández",
+    "email": "cliente@gmail.com",
+    "passwordHash": "cliente123",
+    "phone": "+54 9 11 5492 8810",
+    "dni": "44.120.339",
+    "address": "Av. Santa Fe 3200",
+    "city": "Palermo, CABA",
+    "postalCode": "1425",
+    "role": "customer",
+    "vipMember": true,
+    "vipCoupon": "NEPTUNE10",
+    "createdAt": "2026-11-02T18:10:00.000Z"
+  }
+]

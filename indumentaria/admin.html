@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEPTUNE™ | Panel de Administración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=2.0">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- =========================================================================
+       LOGIN DE ADMINISTRADOR
+       ========================================================================= -->
+  <div class="admin-auth-gate" id="admin-auth-gate">
+    <div class="auth-gate-card">
+      <div class="auth-gate-header">
+        <div class="gate-shield-badge">
+          <i data-lucide="lock" style="width: 22px; height: 22px;"></i>
+        </div>
+        <span class="gate-eyebrow">ACCESO ADMINISTRADOR</span>
+        <h2>Panel de NEPTUNE™</h2>
+        <p>Ingresá con tu cuenta de administrador para gestionar pedidos, precios y stock de la tienda.</p>
+      </div>
+
+      <!-- Quick Demo Access -->
+      <div class="gate-demo-box">
+        <div>
+          <strong>Acceso rápido de demostración</strong>
+          <span>Entrá directamente con la cuenta de dueño sin escribir credenciales:</span>
+        </div>
+        <button type="button" class="btn-primary" id="btn-gate-demo-unlock" style="width: 100%; justify-content: center;">
+          <i data-lucide="key-round" style="width: 15px; height: 15px;"></i>
+          <span>Entrar como Administrador</span>
+        </button>
+      </div>
+
+      <form id="form-admin-gate" class="auth-gate-form">
+        <div class="form-group">
+          <label for="gate-email">Correo electrónico</label>
+          <input type="email" id="gate-email" required placeholder="lucas@neptune.com" value="lucas@neptune.com">
+        </div>
+        <div class="form-group">
+          <label for="gate-password">Contraseña</label>
+          <input type="password" id="gate-password" required placeholder="••••••••" value="neptune123">
+        </div>
+        <p id="gate-error-msg" class="gate-error-msg" style="display: none;"></p>
+        <button type="submit" class="btn-secondary" style="width: 100%; justify-content: center; padding: 11px;">
+          <span>Iniciar sesión</span>
+        </button>
+      </form>
+
+      <div class="auth-gate-footer">
+        <a href="index.html" class="gate-back-link">← Volver a la tienda</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-left">
+      <a href="index.html" class="admin-brand" title="Volver a la tienda">
+        <span class="brand-mark">N</span>
+        <div class="brand-text">
+          <span class="brand-name">NEPTUNE<sup class="tm">™</sup></span>
+          <span class="brand-sub">Panel de Gestión</span>
+        </div>
+      </a>
+      <span class="system-status-pill" id="backend-status-pill">
+        <span class="status-led"></span>
+        <span id="backend-status-text">Tienda sincronizada</span>
+      </span>
+    </div>
+
+    <div class="admin-topbar-right">
+      <span class="admin-operator-badge" id="admin-operator-name">
+        <i data-lucide="user-check" style="width: 14px; height: 14px; color: #38BDF8;"></i>
+        <span>Lucas Zambiazzo</span>
+      </span>
+      <button type="button" class="btn-top-action" id="btn-sync-all" title="Actualizar datos de la tienda">
+        <i data-lucide="refresh-cw" style="width: 15px; height: 15px;"></i>
+        <span>Actualizar</span>
+      </button>
+      <a href="index.html" class="btn-view-store">
+        <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
+        <span>Ver tienda</span>
+      </a>
+      <button type="button" class="btn-top-action" id="btn-admin-logout" title="Cerrar sesión">
+        <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+        <span>Salir</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <!-- SIDEBAR NAVIGATION (4 SECCIONES CLARAS) -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-section-label">MENÚ PRINCIPAL</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="orders">
+          <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
+          <span>Pedidos</span>
+          <span class="sidebar-badge" id="nav-badge-orders">0</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="catalog">
+          <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+          <span>Productos</span>
+          <span class="sidebar-badge subtle" id="nav-badge-products">0</span>
+        </button>
+        <button type="button" class="sidebar-link" data-tab="customers">
+          <i data-lucide="users" style="width: 18px; height: 18px;"></i>
+          <span>Clientes</span>
+          <span class="sidebar-badge subtle" id="nav-badge-users">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-help-card">
+        <div class="help-card-header">
+          <i data-lucide="info" style="width: 15px; height: 15px; color: #38BDF8;"></i>
+          <strong>Cambios en tiempo real</strong>
+        </div>
+        <p>Todo lo que guardes acá (precios, stock, prendas nuevas o códigos de envío) se refleja automáticamente en la tienda online.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="admin-main">
+
+      <!-- =================================================================
+           SECCIÓN 1: INICIO (RESUMEN)
+           ================================================================= -->
+      <section class="admin-panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Resumen de tu tienda</h1>
+            <p class="panel-subtitle">Vista rápida de ventas, pedidos pendientes de envío y talles con poco stock.</p>
+          </div>
+          <div class="panel-header-actions">
+            <button type="button" class="btn-secondary" id="dash-btn-go-orders">
+              <i data-lucide="truck" style="width: 15px; height: 15px;"></i>
+              <span>Ver pedidos</span>
+            </button>
+            <button type="button" class="btn-primary" id="dash-btn-new-prod">
+              <i data-lucide="plus" style="width: 15px; height: 15px;"></i>
+              <span>Nueva prenda</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-label">Ventas acumuladas</span>
+              <span class="kpi-icon cyan"><i data-lucide="dollar-sign" style="width: 18px; height: 18px;"></i></span>
+            </div>
+            <strong class="kpi-value" id="kpi-revenue">$0</strong>
+            <span class="kpi-meta" id="kpi-avg-ticket">Promedio por pedido: $0</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-label">Pedidos</span>
+              <span class="kpi-icon emerald"><i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i></span>
+            </div>
+            <strong class="kpi-value" id="kpi-orders-total">0</strong>
+            <span class="kpi-meta" id="kpi-orders-breakdown">0 por despachar · 0 en camino</span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-card-top">
+              <span class="kpi-label">Stock disponible</span>
+              <span class="kpi-icon indigo"><i data-lucide="layers" style="width: 18px; height: 18px;"></i></span>
+            </div>
+            <strong class="kpi-value" id="kpi-stock-units-main">0 u.</strong>
+            <span class="kpi-meta" id="kpi-stock-value-sub">Valor total: $0</span>
+          </div>
+
+          <div class="kpi-card warning">
+            <div class="kpi-card-top">
+              <span class="kpi-label">Talles para reponer</span>
+              <span class="kpi-icon amber"><i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i></span>
+            </div>
+            <strong class="kpi-value" id="kpi-low-stock">0</strong>
+            <span class="kpi-meta">Talles sin stock o con 1 unidad</span>
+          </div>
+        </div>
+
+        <!-- TWO COLUMNS: RECENT ORDERS + CRITICAL STOCK ALERTS -->
+        <div class="dashboard-split">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Últimos pedidos</h3>
+                <p>Hacé clic en "Ver todos" para cargar códigos de envío o cambiar el estado.</p>
+              </div>
+              <button type="button" class="btn-link" data-jump-tab="orders">Ver todos →</button>
+            </div>
+            <div class="recent-orders-list" id="dash-recent-orders">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>Reposición rápida</h3>
+                <p>Prendas con 0 o 1 unidad disponible en algún talle.</p>
+              </div>
+              <button type="button" class="btn-link" data-jump-tab="catalog">Ver productos →</button>
+            </div>
+            <div class="low-stock-list" id="dash-low-stock-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 2: PEDIDOS Y ENVÍOS
+           ================================================================= -->
+      <section class="admin-panel" id="panel-orders">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Pedidos y envíos</h1>
+            <p class="panel-subtitle">Actualizá el estado y cargá el código de seguimiento del correo para avisarle al cliente.</p>
+          </div>
+          <div class="panel-header-actions">
+            <button type="button" class="btn-ghost-subtle" id="btn-simulate-order" title="Genera un pedido de ejemplo para probar el flujo">
+              <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+              <span>Crear pedido de prueba</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="toolbar-card">
+          <div class="status-filter-pills" id="order-status-filters">
+            <button type="button" class="filter-pill active" data-status="all">Todos</button>
+            <button type="button" class="filter-pill" data-status="PENDIENTE">Pendientes</button>
+            <button type="button" class="filter-pill" data-status="EN_PREPARACION">Por despachar</button>
+            <button type="button" class="filter-pill" data-status="DESPACHADO">En camino</button>
+            <button type="button" class="filter-pill" data-status="ENTREGADO">Entregados</button>
+          </div>
+          <div class="search-box">
+            <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+            <input type="text" id="order-search-input" placeholder="Buscar por código, nombre o teléfono...">
+          </div>
+        </div>
+
+        <div class="orders-cards-container" id="admin-orders-list">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 3: PRODUCTOS, PRECIOS Y STOCK
+           ================================================================= -->
+      <section class="admin-panel" id="panel-catalog">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Productos y stock</h1>
+            <p class="panel-subtitle">Modificá precios o stock por talle directamente en la lista, o tocá "Editar" para cambiar foto y detalles.</p>
+          </div>
+          <div class="panel-header-actions">
+            <button type="button" class="btn-secondary" id="btn-toggle-bulk-panel">
+              <i data-lucide="percent" style="width: 15px; height: 15px;"></i>
+              <span>Ajustar precios (%)</span>
+            </button>
+            <button type="button" class="btn-primary" id="btn-open-new-product">
+              <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+              <span>Nueva prenda</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE BULK PRICE ADJUSTMENT PANEL -->
+        <div class="bulk-pricing-bar" id="bulk-pricing-panel" style="display: none;">
+          <div class="bulk-bar-info">
+            <i data-lucide="percent" style="width: 18px; height: 18px; color: #38BDF8;"></i>
+            <div>
+              <strong>Ajuste masivo de precios</strong>
+              <span>Elegí el sector y el porcentaje. Los precios se redondean automáticamente a $500 y te pedimos confirmación antes de aplicar.</span>
+            </div>
+          </div>
+          <div class="bulk-bar-controls">
+            <select id="bulk-scope-select" class="admin-select">
+              <option value="all">Toda la tienda</option>
+              <option value="gender:hombre">Solo Hombre</option>
+              <option value="gender:mujer">Solo Mujer</option>
+              <option value="cat:remeras">Remeras y Tops</option>
+              <option value="cat:hoodies">Hoodies y Buzos</option>
+              <option value="cat:pantalones">Pantalones y Jeans</option>
+              <option value="cat:camperas">Camperas y Abrigos</option>
+              <option value="cat:accesorios">Accesorios</option>
+            </select>
+            <div class="bulk-quick-btns">
+              <button type="button" class="btn-chip" data-bulk-pct="10">+10%</button>
+              <button type="button" class="btn-chip" data-bulk-pct="15">+15%</button>
+              <button type="button" class="btn-chip" data-bulk-pct="-10">-10%</button>
+            </div>
+            <div class="bulk-custom-input">
+              <input type="number" id="bulk-percent-input" placeholder="Ej: 12" step="1" min="-80" max="200">
+              <span>%</span>
+              <button type="button" class="btn-secondary" id="btn-apply-bulk-pct">Aplicar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATALOG SEARCH & FILTERS -->
+        <div class="toolbar-card">
+          <div class="status-filter-pills" id="catalog-gender-filters">
+            <button type="button" class="filter-pill active" data-gender="all">Todos</button>
+            <button type="button" class="filter-pill" data-gender="hombre">Hombre</button>
+            <button type="button" class="filter-pill" data-gender="mujer">Mujer</button>
+          </div>
+          <div class="toolbar-right-group">
+            <select id="catalog-category-filter" class="admin-select">
+              <option value="all">Todas las categorías</option>
+              <option value="remeras">Remeras y Tops</option>
+              <option value="hoodies">Hoodies y Buzos</option>
+              <option value="pantalones">Pantalones y Jeans</option>
+              <option value="camperas">Camperas y Abrigos</option>
+              <option value="accesorios">Accesorios</option>
+            </select>
+            <div class="search-box">
+              <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+              <input type="text" id="catalog-search-input" placeholder="Buscar prenda por nombre o código...">
+            </div>
+          </div>
+        </div>
+
+        <!-- CLEAN CATALOG TABLE -->
+        <div class="admin-table-wrapper">
+          <table class="admin-catalog-table">
+            <thead>
+              <tr>
+                <th>Prenda</th>
+                <th>Precio ($)</th>
+                <th>Stock por talle</th>
+                <th style="text-align: right;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-catalog-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="catalog-footer-tools">
+          <span class="catalog-count-note" id="catalog-count-note">Mostrando 0 prendas</span>
+          <button type="button" class="btn-link-muted" id="btn-factory-reset">
+            Restaurar catálogo original
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SECCIÓN 4: CLIENTES
+           ================================================================= -->
+      <section class="admin-panel" id="panel-customers">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Clientes y suscriptores</h1>
+            <p class="panel-subtitle">Personas registradas en la tienda y miembros con cupón VIP activo.</p>
+          </div>
+          <div class="search-box">
+            <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+            <input type="text" id="customer-search-input" placeholder="Buscar por nombre o email...">
+          </div>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-catalog-table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Correo electrónico</th>
+                <th>WhatsApp</th>
+                <th>Dirección</th>
+                <th>Beneficio</th>
+                <th style="text-align: right;">Contacto</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING UNSAVED CHANGES BAR (ONLY VISIBLE WHEN USER EDITS PRICE/STOCK)
+       ========================================================================= -->
+  <div class="unsaved-bar" id="unsaved-changes-bar">
+    <div class="unsaved-bar-info">
+      <span class="unsaved-dot"></span>
+      <span>Tenés cambios sin guardar en precios o stock.</span>
+    </div>
+    <div class="unsaved-bar-actions">
+      <button type="button" class="btn-ghost-subtle" id="btn-discard-catalog">Descartar</button>
+      <button type="button" class="btn-primary" id="btn-save-all-catalog">
+        <i data-lucide="check" style="width: 15px; height: 15px;"></i>
+        <span>Guardar cambios</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL ÚNICO: CREAR O EDITAR PRENDA
+       ========================================================================= -->
+  <div class="admin-modal-overlay" id="product-editor-modal">
+    <div class="admin-modal-card product-editor-card">
+      <div class="admin-modal-header">
+        <div>
+          <h2 id="pe-modal-title">Nueva prenda</h2>
+          <p id="pe-modal-subtitle">Completá los datos básicos para publicarla en la tienda.</p>
+        </div>
+        <button type="button" class="btn-icon-only" id="btn-close-product-modal" aria-label="Cerrar">
+          <i data-lucide="x" style="width: 17px; height: 17px;"></i>
+        </button>
+      </div>
+
+      <form id="form-product-editor" class="product-editor-form">
+        <input type="hidden" id="pe-id">
+
+        <div class="editor-grid-layout">
+          <!-- Left: Form Fields -->
+          <div class="editor-fields-col">
+            <div class="editor-section-block">
+              <div class="editor-section-head">
+                <h4>1. Datos principales</h4>
+                <button type="button" class="btn-link" id="btn-fill-example" style="font-size: 0.74rem;">Completar ejemplo rápido</button>
+              </div>
+
+              <div class="form-group">
+                <label for="pe-name">Nombre de la prenda *</label>
+                <input type="text" id="pe-name" required placeholder='Ej: Remera Boxy "Supernova" 300 GSM'>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pe-gender">Sección *</label>
+                  <select id="pe-gender" class="admin-select">
+                    <option value="hombre">Hombre / Unisex</option>
+                    <option value="mujer">Mujer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pe-category">Categoría *</label>
+                  <select id="pe-category" class="admin-select">
+                    <option value="remeras">Remeras y Tops</option>
+                    <option value="hoodies">Hoodies y Buzos</option>
+                    <option value="pantalones">Pantalones y Jeans</option>
+                    <option value="camperas">Camperas y Abrigos</option>
+                    <option value="accesorios">Accesorios</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-section-block">
+              <h4>2. Precio y promoción</h4>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pe-price">Precio de venta ($) *</label>
+                  <input type="number" id="pe-price" required min="500" step="500" placeholder="Ej: 39500">
+                </div>
+                <div class="form-group">
+                  <label for="pe-old-price">Precio anterior tachado (opcional)</label>
+                  <input type="number" id="pe-old-price" min="0" step="500" placeholder="Dejar vacío si no es oferta">
+                </div>
+              </div>
+              <p class="price-helper-line" id="pe-price-helper">
+                Con 15% OFF por transferencia: <strong>$0</strong> · 6 cuotas sin interés de <strong>$0</strong>
+              </p>
+            </div>
+
+            <div class="editor-section-block">
+              <h4>3. Stock por talle y color</h4>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="pe-color-name">Color principal</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="text" id="pe-color-name" placeholder="Ej: Negro" style="flex: 1;">
+                    <input type="color" id="pe-color-hex" value="#14161B" title="Tono visual del color" class="color-picker-input">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="pe-badge">Etiqueta destacada (opcional)</label>
+                  <input type="text" id="pe-badge" placeholder="Ej: NUEVO, OFERTA, LIMITADO">
+                </div>
+              </div>
+
+              <div class="np-stock-grid" id="pe-stock-grid">
+                <div class="np-stock-item"><span>S</span><input type="number" id="pe-stock-s" min="0" value="4"></div>
+                <div class="np-stock-item"><span>M</span><input type="number" id="pe-stock-m" min="0" value="6"></div>
+                <div class="np-stock-item"><span>L</span><input type="number" id="pe-stock-l" min="0" value="5"></div>
+                <div class="np-stock-item"><span>XL</span><input type="number" id="pe-stock-xl" min="0" value="3"></div>
+              </div>
+            </div>
+
+            <div class="editor-section-block">
+              <h4>4. Descripción</h4>
+              <div class="form-group">
+                <textarea id="pe-desc" rows="3" placeholder="Contá brevemente la tela, el calce y los detalles de la prenda..."></textarea>
+              </div>
+
+              <details class="advanced-details">
+                <summary>Opciones avanzadas (código interno y tela)</summary>
+                <div class="form-row-2" style="margin-top: 10px;">
+                  <div class="form-group">
+                    <label for="pe-sku">Código SKU (se genera solo si queda vacío)</label>
+                    <input type="text" id="pe-sku" placeholder="Ej: NEP-0412">
+                  </div>
+                  <div class="form-group">
+                    <label for="pe-cat-label">Subtítulo de tela / gramaje</label>
+                    <input type="text" id="pe-cat-label" placeholder="Ej: Algodón 280 GSM">
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Right: Image Upload + Simple Preview -->
+          <div class="editor-media-col">
+            <span class="preview-label">VISTA EN LA TIENDA</span>
+            <div class="editor-preview-card">
+              <div class="editor-preview-img-box">
+                <img id="pe-preview-img" src="assets/remera_boxy_eclipse.jpg?v=4" alt="Vista previa">
+                <span class="preview-badge" id="pe-preview-badge" style="display: none;"></span>
+              </div>
+              <div class="editor-preview-info">
+                <strong id="pe-preview-name">Nombre de la prenda</strong>
+                <div class="editor-preview-prices">
+                  <span id="pe-preview-price">$0</span>
+                  <del id="pe-preview-old" style="display: none;">$0</del>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="pe-file-upload">Subir foto desde tu computadora</label>
+              <label class="file-upload-drop" for="pe-file-upload">
+                <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
+                <span id="pe-file-label">Elegir imagen (JPG, PNG o WebP)</span>
+                <input type="file" id="pe-file-upload" accept="image/*" style="display: none;">
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="pe-img-preset">O elegir una foto de la galería</label>
+              <select id="pe-img-preset" class="admin-select">
+                <option value="assets/remera_boxy_eclipse.jpg">Remera Boxy Negra</option>
+                <option value="assets/remera_boxy_eclipse_blue.jpg">Remera Boxy Azul</option>
+                <option value="assets/remera_acid_wash.jpg">Remera Oversize Estampa</option>
+                <option value="assets/hoodie_void_black.jpg">Hoodie 450 GSM Negro</option>
+                <option value="assets/crewneck_archive_cream.jpg">Crewneck Crema Archivo</option>
+                <option value="assets/pantalon_parachute_cargo.jpg">Pantalón Parachute Cargo</option>
+                <option value="assets/jean_carpenter_baggy.jpg">Jean Baggy Carpenter</option>
+                <option value="assets/campera_puffer_north.jpg">Campera Puffer</option>
+                <option value="assets/campera_varsity_club.jpg">Campera Varsity</option>
+                <option value="assets/neptune_crop_bomber_women.jpg">Bomber Crop (Mujer)</option>
+                <option value="assets/neptune_crop_tee_white.jpg">Baby Tee Blanca (Mujer)</option>
+                <option value="assets/neptune_wide_leg_jeans_women.jpg">Jean Wide Leg (Mujer)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-ghost-subtle" id="btn-cancel-product-modal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btn-submit-product-modal">
+            <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+            <span id="pe-submit-label">Publicar prenda</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DE CONFIRMACIÓN PARA ACCIONES IMPORTANTES
+       ========================================================================= -->
+  <div class="admin-modal-overlay" id="admin-confirm-modal">
+    <div class="admin-modal-card confirm-modal-card">
+      <div class="confirm-icon-wrap" id="confirm-icon-wrap">
+        <i data-lucide="alert-triangle" style="width: 22px; height: 22px;"></i>
+      </div>
+      <h3 id="confirm-modal-title">Confirmar acción</h3>
+      <p id="confirm-modal-message">¿Seguro que querés continuar?</p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-secondary" id="btn-confirm-cancel">Cancelar</button>
+        <button type="button" class="btn-primary" id="btn-confirm-accept">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="admin-toast" id="admin-toast">
+    <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: #34D399;"></i>
+    <span id="admin-toast-text">Cambios guardados en la tienda.</span>
+  </div>
+
+  <script src="admin.js?v=2.0"></script>
+</body>
+</html>

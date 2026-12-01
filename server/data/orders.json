@@ -1,0 +1,242 @@
+[
+  {
+    "id": "NEP-261126-3482",
+    "createdAt": "2026-11-26T14:05:49.245Z",
+    "status": "PAGADO",
+    "paymentMethod": "Mercado Pago (Aprobado)",
+    "paymentStatus": "approved",
+    "paymentId": null,
+    "authorizationCode": null,
+    "customer": {
+      "name": "Martina Gómez",
+      "email": "martina@gmail.com",
+      "phone": "+54 9 336 455 8812",
+      "dni": "",
+      "address": "Av. Moreno 340, San Nicolás",
+      "city": "",
+      "postalCode": "2900",
+      "notes": ""
+    },
+    "shipping": {
+      "method": "Andreani Domicilio Express",
+      "cost": 0,
+      "trackingCode": "AND-9403023-AR"
+    },
+    "items": [
+      {
+        "id": "nep-w1",
+        "name": "BABY TEE FITTED \"NEPTUNE 1989\" 240 GSM",
+        "price": 29500,
+        "quantity": 1,
+        "size": "L",
+        "color": "Blanco Lunar",
+        "img": "assets/neptune_crop_tee_white.jpg"
+      }
+    ],
+    "pricing": {
+      "subtotal": 29500,
+      "discount": 0,
+      "shippingCost": 0,
+      "total": 29500,
+      "installments": "1 pago"
+    },
+    "updatedAt": "2026-11-26T14:05:58.908Z"
+  },
+  {
+    "id": "NEP-261126-3005",
+    "createdAt": "2026-11-26T14:00:53.408Z",
+    "status": "EN_PREPARACION",
+    "paymentMethod": "transferencia",
+    "paymentStatus": "approved",
+    "paymentId": null,
+    "authorizationCode": null,
+    "customer": {
+      "name": "Lucas Zambiazzo",
+      "email": "lucas@neptune.com",
+      "phone": "+54 9 336 431-2691",
+      "dni": "",
+      "address": "Av. Savio 450, San Nicolás de los Arroyos",
+      "city": "",
+      "postalCode": "2900",
+      "notes": ""
+    },
+    "shipping": {
+      "method": "Correo Argentino a Domicilio",
+      "cost": 0,
+      "trackingCode": null
+    },
+    "items": [
+      {
+        "id": "nep-w2",
+        "name": "REMERA OVERSIZE FEMME \"ASTRONOMICAL MAP\"",
+        "price": 36000,
+        "quantity": 1,
+        "size": "S",
+        "color": "Gris Meteorito",
+        "img": "assets/neptune_oversize_tee_femme_grey.jpg"
+      },
+      {
+        "id": "nep-w4",
+        "name": "PANTALÓN PARACHUTE \"NEBULA LOW-RISE\"",
+        "price": 62000,
+        "quantity": 1,
+        "size": "S",
+        "color": "Negro Táctico",
+        "img": "assets/neptune_parachute_pants_women_black.jpg"
+      }
+    ],
+    "pricing": {
+      "subtotal": 98000,
+      "discount": 14700,
+      "shippingCost": 0,
+      "total": 83300,
+      "installments": "1 pago"
+    },
+    "updatedAt": "2026-11-26T14:05:16.435Z"
+  },
+  {
+    "id": "NEP-261126-5889",
+    "createdAt": "2026-11-26T13:57:47.792Z",
+    "status": "EN_PREPARACION",
+    "paymentMethod": "mercadopago",
+    "paymentStatus": "approved",
+    "paymentId": null,
+    "authorizationCode": null,
+    "customer": {
+      "name": "Lucas Zambiazzo",
+      "email": "lucas@neptune.com",
+      "phone": "+54 9 336 431 2691",
+      "dni": "",
+      "address": "Av. Savio 450, San Nicolás de los Arroyos",
+      "city": "",
+      "postalCode": "2900",
+      "notes": ""
+    },
+    "shipping": {
+      "method": "Correo Argentino a Domicilio",
+      "cost": 0,
+      "trackingCode": null
+    },
+    "items": [
+      {
+        "id": "nep-8",
+        "name": "CAMPERA VARSITY \"ASTRONAUT CLUB\" EDITION",
+        "price": 128000,
+        "quantity": 1,
+        "size": "XL",
+        "color": "Azul / Mangas Crema",
+        "img": "assets/campera_varsity_club.jpg?v=4"
+      },
+      {
+        "id": "nep-6",
+        "name": "JEAN CARPENTER BAGGY \"ASTEROID DENIM\" 14 OZ",
+        "price": 72000,
+        "quantity": 1,
+        "size": "S",
+        "color": "Azul Lavado Classic",
+        "img": "assets/jean_carpenter_baggy.jpg?v=4"
+      }
+    ],
+    "pricing": {
+      "subtotal": 200000,
+      "discount": 20000,
+      "shippingCost": 0,
+      "total": 180000,
+      "installments": "1 pago"
+    },
+    "updatedAt": "2026-11-26T14:05:13.092Z"
+  },
+  {
+    "id": "NEP-261104-1049",
+    "createdAt": "2026-11-04T19:55:27.395Z",
+    "status": "DESPACHADO",
+    "paymentMethod": "Tarjeta Visa (terminada en 9010)",
+    "paymentStatus": "approved",
+    "paymentId": "PAY-MP-1793822127394",
+    "authorizationCode": "AUT-727494",
+    "customer": {
+      "name": "Lucas Zambiazzo",
+      "email": "lucas@neptune.com",
+      "phone": "+54 9 336 431-2691",
+      "dni": "42.850.192",
+      "address": "Av. Savio 450",
+      "city": "San Nicolás de los Arroyos",
+      "postalCode": "2900",
+      "notes": "Entregar en recepción"
+    },
+    "shipping": {
+      "method": "Andreani Domicilio Express",
+      "cost": 0,
+      "trackingCode": "AND-8849201-AR"
+    },
+    "items": [
+      {
+        "id": "nep-2",
+        "name": "REMERA OVERSIZE \"NEBULA BACK-PRINT\" 300 GSM",
+        "price": 38500,
+        "quantity": 1,
+        "size": "L",
+        "color": "Azul Cobalto",
+        "img": "assets/remera_acid_wash_blue.jpg?v=4"
+      },
+      {
+        "id": "nep-9",
+        "name": "GORRA DAD HAT \"VOYAGER\" 6-PANEL",
+        "price": 24000,
+        "quantity": 1,
+        "size": "ÚNICO",
+        "color": "Negro Lavado",
+        "img": "assets/gorra_dad_hat.jpg?v=4"
+      }
+    ],
+    "pricing": {
+      "subtotal": 62500,
+      "discount": 0,
+      "shippingCost": 0,
+      "total": 62500,
+      "installments": "6 cuotas sin interés"
+    }
+  },
+  {
+    "id": "NEP-261109-3910",
+    "createdAt": "2026-11-09T16:20:00.000Z",
+    "status": "EN_PREPARACION",
+    "paymentMethod": "Transferencia Bancaria (15% OFF)",
+    "paymentStatus": "approved",
+    "paymentId": "TRF-892341",
+    "authorizationCode": "BNK-551902",
+    "customer": {
+      "name": "Lucas Zambiazzo",
+      "email": "lucas@neptune.com",
+      "phone": "+54 9 336 431-2691",
+      "dni": "42.850.192",
+      "address": "Av. Savio 450",
+      "city": "San Nicolás de los Arroyos",
+      "postalCode": "2900",
+      "notes": ""
+    },
+    "shipping": {
+      "method": "Correo Argentino Clásico",
+      "cost": 0,
+      "trackingCode": "CA-440192837-AR"
+    },
+    "items": [
+      {
+        "id": "nep-3",
+        "name": "HOODIE CANGURO \"EVENT HORIZON\" 450 GSM",
+        "price": 68000,
+        "quantity": 1,
+        "size": "M",
+        "color": "Negro Abisal",
+        "img": "assets/hoodie_void_black.jpg?v=4"
+      }
+    ],
+    "pricing": {
+      "subtotal": 68000,
+      "discount": 10200,
+      "shippingCost": 0,
+      "total": 57800,
+      "installments": "1 pago (15% OFF)"
+    }
+  }
+]

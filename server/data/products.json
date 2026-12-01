@@ -1,0 +1,531 @@
+[
+  {
+    "id": "nep-1",
+    "sku": "NEP-0401",
+    "name": "REMERA BOXY \"TRITON ORBIT\" 280 GSM",
+    "category": "remeras",
+    "categoryLabel": "Remeras Boxy 280 GSM",
+    "price": 34000,
+    "oldPrice": null,
+    "img": "assets/remera_boxy_eclipse.jpg?v=4",
+    "badge": "ORBITAL 04",
+    "colors": [
+      "Negro Espacial",
+      "Azul Neptuno",
+      "Gris Lunar"
+    ],
+    "colorImages": {
+      "Negro Espacial": "assets/remera_boxy_eclipse.jpg?v=4",
+      "Azul Neptuno": "assets/remera_boxy_eclipse_blue.jpg?v=4",
+      "Gris Lunar": "assets/remera_boxy_eclipse_grey.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Espacial": "#14161B",
+      "Azul Neptuno": "#183A76",
+      "Gris Lunar": "#5F6A7A"
+    },
+    "stock": {
+      "S": 14,
+      "M": 16,
+      "L": 20,
+      "XL": 22
+    },
+    "desc": "Confeccionada en jersey de algodón peinado 24/1 pesado (280 gsm). Calce boxy cuadrado con hombros caídos, cuello rib cerrado de 3 cm y emblema del planeta Neptuno en el pecho.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-2",
+    "sku": "NEP-0402",
+    "name": "REMERA OVERSIZE \"NEBULA BACK-PRINT\" 300 GSM",
+    "category": "remeras",
+    "categoryLabel": "Back-Print 300 GSM",
+    "price": 38500,
+    "oldPrice": 44000,
+    "img": "assets/remera_acid_wash.jpg?v=4",
+    "badge": "13% OFF",
+    "colors": [
+      "Negro Vintage",
+      "Azul Cobalto",
+      "Gris Meteorito"
+    ],
+    "colorImages": {
+      "Negro Vintage": "assets/remera_acid_wash.jpg?v=4",
+      "Azul Cobalto": "assets/remera_acid_wash_blue.jpg?v=4",
+      "Gris Meteorito": "assets/remera_acid_wash_grey.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Vintage": "#16181D",
+      "Azul Cobalto": "#173672",
+      "Gris Meteorito": "#4D5460"
+    },
+    "stock": {
+      "S": 3,
+      "M": 5,
+      "L": 3,
+      "XL": 2
+    },
+    "desc": "Jersey pesado de 300 gsm pre-lavado con estampa trasera maxi \"NEPTUNE EXPEDITION VIII\", planeta Neptuno con anillos orbitales, órbita de Tritón y coordenadas astronómicas.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-3",
+    "sku": "NEP-0403",
+    "name": "HOODIE CANGURO \"EVENT HORIZON\" 450 GSM",
+    "category": "hoodies",
+    "categoryLabel": "Hoodies 450 GSM",
+    "price": 68000,
+    "oldPrice": 78000,
+    "img": "assets/hoodie_void_black.jpg?v=4",
+    "badge": "BEST SELLER",
+    "colors": [
+      "Negro Abisal",
+      "Azul Cósmico",
+      "Gris Lunar"
+    ],
+    "colorImages": {
+      "Negro Abisal": "assets/hoodie_void_black.jpg?v=4",
+      "Azul Cósmico": "assets/hoodie_void_black_blue.jpg?v=4",
+      "Gris Lunar": "assets/hoodie_void_black_dark.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Abisal": "#111317",
+      "Azul Cósmico": "#1A335E",
+      "Gris Lunar": "#4B5563"
+    },
+    "stock": {
+      "S": 2,
+      "M": 5,
+      "L": 3,
+      "XL": 1
+    },
+    "desc": "Frisa pesada ultra-densa de 450 gsm (100% algodón) con maxi-estampa trasera \"NEPTUNE ORBITAL ARCHIVE — 30.1 AU\". Capucha doble forrada estructurada sin cordones, hombros caídos y bolsillo canguro amplio.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-4",
+    "sku": "NEP-0404",
+    "name": "BUZO CREWNECK \"VOYAGER ARCHIVE\" 420 GSM",
+    "category": "hoodies",
+    "categoryLabel": "Crewnecks 420 GSM",
+    "price": 62000,
+    "oldPrice": null,
+    "img": "assets/crewneck_archive_cream.jpg?v=4",
+    "badge": "ORBITAL 04",
+    "colors": [
+      "Crema Lunar",
+      "Azul Abisal",
+      "Negro Espacial"
+    ],
+    "colorImages": {
+      "Crema Lunar": "assets/crewneck_archive_cream.jpg?v=4",
+      "Azul Abisal": "assets/crewneck_archive_cream_blue.jpg?v=4",
+      "Negro Espacial": "assets/crewneck_archive_cream_dark.jpg?v=4"
+    },
+    "colorHex": {
+      "Crema Lunar": "#F3EFE0",
+      "Azul Abisal": "#192C54",
+      "Negro Espacial": "#181A1D"
+    },
+    "stock": {
+      "S": 4,
+      "M": 4,
+      "L": 0,
+      "XL": 3
+    },
+    "desc": "Buzo cuello redondo en frisa pesada 420 gsm con textura suave, rib cerrado y emblema planetario NEPTUNE™ bordado con alta definición en el pecho.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-5",
+    "sku": "NEP-0405",
+    "name": "PANTALÓN PARACHUTE CARGO \"ORBITAL TACTICAL\"",
+    "category": "pantalones",
+    "categoryLabel": "Pantalones & Parachute",
+    "price": 64500,
+    "oldPrice": null,
+    "img": "assets/pantalon_parachute_cargo.jpg?v=4",
+    "badge": "NUEVO",
+    "colors": [
+      "Negro Carbón",
+      "Verde Rover",
+      "Gris Grafito"
+    ],
+    "colorImages": {
+      "Negro Carbón": "assets/pantalon_parachute_cargo.jpg?v=4",
+      "Verde Rover": "assets/pantalon_parachute_cargo_olive.jpg?v=4",
+      "Gris Grafito": "assets/pantalon_parachute_cargo_black.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Carbón": "#121417",
+      "Verde Rover": "#3D483A",
+      "Gris Grafito": "#4A5260"
+    },
+    "stock": {
+      "S": 3,
+      "M": 6,
+      "L": 5,
+      "XL": 2
+    },
+    "desc": "Pantalón parachute en nylon ripstop técnico ultra-resistente y liviano. Bolsillos 3D cargo con solapa en muslos, cintura elastizada con cordón técnico y tancas regulables en botamangas.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-6",
+    "sku": "NEP-0406",
+    "name": "JEAN CARPENTER BAGGY \"ASTEROID DENIM\" 14 OZ",
+    "category": "pantalones",
+    "categoryLabel": "Denim Pesado 14 Oz",
+    "price": 72000,
+    "oldPrice": 82000,
+    "img": "assets/jean_carpenter_baggy.jpg?v=4",
+    "badge": "12% OFF",
+    "colors": [
+      "Azul Lavado Classic",
+      "Índigo Dark",
+      "Negro Washed"
+    ],
+    "colorImages": {
+      "Azul Lavado Classic": "assets/jean_carpenter_baggy.jpg?v=4",
+      "Índigo Dark": "assets/jean_carpenter_baggy_blue.jpg?v=4",
+      "Negro Washed": "assets/jean_carpenter_baggy_ice.jpg?v=4"
+    },
+    "colorHex": {
+      "Azul Lavado Classic": "#3C6496",
+      "Índigo Dark": "#1B315A",
+      "Negro Washed": "#2A2C30"
+    },
+    "stock": {
+      "S": 1,
+      "M": 4,
+      "L": 4,
+      "XL": 2
+    },
+    "desc": "Denim 100% algodón rígido de 14 onzas en calce skater baggy pierna ancha. Detalle de presilla carpenter portamartillo, bolsillos utilitarios reforzados y parche de cuero NEPTUNE™ en cintura.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-7",
+    "sku": "NEP-0407",
+    "name": "CAMPERA PUFFER \"DEEP SPACE\" TÉRMICA",
+    "category": "camperas",
+    "categoryLabel": "Outerwear Térmico",
+    "price": 115000,
+    "oldPrice": 135000,
+    "img": "assets/campera_puffer_north.jpg?v=4",
+    "badge": "15% OFF",
+    "colors": [
+      "Negro Obsidiana",
+      "Azul Glaciar",
+      "Gris Titanio"
+    ],
+    "colorImages": {
+      "Negro Obsidiana": "assets/campera_puffer_north.jpg?v=4",
+      "Azul Glaciar": "assets/campera_puffer_north_blue.jpg?v=4",
+      "Gris Titanio": "assets/campera_puffer_north_slate.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Obsidiana": "#121316",
+      "Azul Glaciar": "#1E3A75",
+      "Gris Titanio": "#4F5868"
+    },
+    "stock": {
+      "S": 2,
+      "M": 3,
+      "L": 2,
+      "XL": 1
+    },
+    "desc": "Campera puffer térmica acolchada de corte boxy moderno con cuello alto protector y relleno térmico premium. Tejido exterior mate repelente al agua y parche circular bordado NEPTUNE™ en el pecho.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-8",
+    "sku": "NEP-0408",
+    "name": "CAMPERA VARSITY \"ASTRONAUT CLUB\" EDITION",
+    "category": "camperas",
+    "categoryLabel": "Edición Limitada",
+    "price": 128000,
+    "oldPrice": null,
+    "img": "assets/campera_varsity_club.jpg?v=4",
+    "badge": "EDICIÓN LIMITADA",
+    "colors": [
+      "Azul / Mangas Crema",
+      "Negro / Mangas Crema"
+    ],
+    "colorImages": {
+      "Azul / Mangas Crema": "assets/campera_varsity_club.jpg?v=4",
+      "Negro / Mangas Crema": "assets/campera_varsity_club_black.jpg?v=4"
+    },
+    "colorHex": {
+      "Azul / Mangas Crema": "#182C55",
+      "Negro / Mangas Crema": "#121316"
+    },
+    "stock": {
+      "S": 1,
+      "M": 2,
+      "L": 2,
+      "XL": 0
+    },
+    "desc": "Chaqueta universitaria de lujo con cuerpo de paño de lana premium y mangas de cuero vegano texturado crema. Puños y cuello de rib a rayas y parche de toalla chenille de alta densidad NEPTUNE en el pecho.",
+    "gender": "hombre"
+  },
+  {
+    "id": "nep-9",
+    "sku": "NEP-0409",
+    "name": "GORRA DAD HAT \"VOYAGER\" 6-PANEL",
+    "category": "accesorios",
+    "categoryLabel": "Headwear",
+    "price": 24000,
+    "oldPrice": null,
+    "img": "assets/gorra_dad_hat.jpg?v=4",
+    "badge": "ORBITAL 04",
+    "colors": [
+      "Negro Lavado",
+      "Azul Marino",
+      "Verde Militar"
+    ],
+    "colorImages": {
+      "Negro Lavado": "assets/gorra_dad_hat.jpg?v=4",
+      "Azul Marino": "assets/gorra_dad_hat_blue.jpg?v=4",
+      "Verde Militar": "assets/gorra_dad_hat_black.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Lavado": "#1A1C20",
+      "Azul Marino": "#1E325A",
+      "Verde Militar": "#3B4738"
+    },
+    "stock": {
+      "ÚNICO": 8
+    },
+    "desc": "Gorra dad hat desestructurada de 6 paneles en sarga de algodón washed suave. Visera semicurva con costuras reforzadas, cierre metálico regulable y bordado 3D de alta densidad del planeta Neptuno con anillos.",
+    "gender": "accesorios"
+  },
+  {
+    "id": "nep-10",
+    "sku": "NEP-0410",
+    "name": "BANDOLERA CROSSBODY \"MODULE\" CORDURA",
+    "category": "accesorios",
+    "categoryLabel": "Bags & Utility",
+    "price": 32000,
+    "oldPrice": null,
+    "img": "assets/crossbody_bag_cordura.jpg?v=4",
+    "badge": "IMPERMEABLE",
+    "colors": [
+      "Negro Táctico",
+      "Azul Orbital",
+      "Gris Titanio"
+    ],
+    "colorImages": {
+      "Negro Táctico": "assets/crossbody_bag_cordura.jpg?v=4",
+      "Azul Orbital": "assets/crossbody_bag_cordura_blue.jpg?v=4",
+      "Gris Titanio": "assets/crossbody_bag_cordura_grey.jpg?v=4"
+    },
+    "colorHex": {
+      "Negro Táctico": "#14161A",
+      "Azul Orbital": "#1E3666",
+      "Gris Titanio": "#4A5362"
+    },
+    "stock": {
+      "ÚNICO": 5
+    },
+    "desc": "Bandolera táctica de transporte cruzado en cordura balística resistente al agua. Compartimento frontal con cierre termosellado estanco, correa de nylon militar regulable con hebilla cobra de liberación rápida y badge de goma NEPTUNE™.",
+    "gender": "accesorios"
+  },
+  {
+    "id": "nep-w1",
+    "sku": "NEP-W01",
+    "name": "BABY TEE FITTED \"NEPTUNE 1989\" 240 GSM",
+    "gender": "mujer",
+    "category": "remeras",
+    "categoryLabel": "Baby Tee Fitted 240 GSM",
+    "price": 29500,
+    "oldPrice": 34000,
+    "img": "assets/neptune_crop_tee_white.jpg",
+    "badge": "NUEVO DROP",
+    "colors": [
+      "Blanco Lunar",
+      "Negro Abisal",
+      "Azul Cobalto"
+    ],
+    "colorImages": {
+      "Blanco Lunar": "assets/neptune_crop_tee_white.jpg",
+      "Negro Abisal": "assets/neptune_crop_tee_black.jpg",
+      "Azul Cobalto": "assets/neptune_crop_tee_blue.jpg"
+    },
+    "colorHex": {
+      "Blanco Lunar": "#F8FAFC",
+      "Negro Abisal": "#0D1117",
+      "Azul Cobalto": "#1D4ED8"
+    },
+    "stock": {
+      "S": 5,
+      "M": 7,
+      "L": 3,
+      "XL": 2
+    },
+    "desc": "Baby tee de silueta 90s confeccionada en rib de algodón peinado con spandex para un calce ceñido y confortable. Estampa frontal en serigrafía al agua del emblema cósmico Neptune con tipografía vintage."
+  },
+  {
+    "id": "nep-w2",
+    "sku": "NEP-W02",
+    "name": "REMERA OVERSIZE FEMME \"ASTRONOMICAL MAP\"",
+    "gender": "mujer",
+    "category": "remeras",
+    "categoryLabel": "Remera Oversize 280 GSM",
+    "price": 36000,
+    "oldPrice": null,
+    "img": "assets/neptune_oversize_tee_femme_lavender.jpg",
+    "badge": "DROP 04",
+    "colors": [
+      "Lavanda Cósmica",
+      "Gris Meteorito",
+      "Negro Vintage"
+    ],
+    "colorImages": {
+      "Lavanda Cósmica": "assets/neptune_oversize_tee_femme_lavender.jpg",
+      "Gris Meteorito": "assets/neptune_oversize_tee_femme_grey.jpg",
+      "Negro Vintage": "assets/neptune_oversize_tee_femme_black.jpg"
+    },
+    "colorHex": {
+      "Lavanda Cósmica": "#C4B5FD",
+      "Gris Meteorito": "#64748B",
+      "Negro Vintage": "#1E293B"
+    },
+    "stock": {
+      "S": 5,
+      "M": 8,
+      "L": 5,
+      "XL": 1
+    },
+    "desc": "Remera de calce oversize relajado confeccionada en jersey pesado 24/1 teñida en tono pastel lavanda cósmica. Gran estampa trasera de archivo astronómico con órbitas de satélites naturales y coordenadas espaciales."
+  },
+  {
+    "id": "nep-w3",
+    "sku": "NEP-W03",
+    "name": "HOODIE CROP \"STELLAR ECLIPSE\" 420 GSM",
+    "gender": "mujer",
+    "category": "hoodies",
+    "categoryLabel": "Hoodie Crop 420 GSM",
+    "price": 64000,
+    "oldPrice": 72000,
+    "img": "assets/neptune_hoodie_crop_cream.jpg",
+    "badge": "11% OFF",
+    "colors": [
+      "Crema Espacial",
+      "Azul Abisal",
+      "Negro Carbón"
+    ],
+    "colorImages": {
+      "Crema Espacial": "assets/neptune_hoodie_crop_cream.jpg",
+      "Azul Abisal": "assets/neptune_hoodie_crop_navy.jpg",
+      "Negro Carbón": "assets/neptune_hoodie_crop_black.jpg"
+    },
+    "colorHex": {
+      "Crema Espacial": "#F1ECE4",
+      "Azul Abisal": "#0F1E3D",
+      "Negro Carbón": "#18181B"
+    },
+    "stock": {
+      "S": 4,
+      "M": 6,
+      "L": 3,
+      "XL": 1
+    },
+    "desc": "Hoodie recortado a la cintura con terminación al corte (raw hem). Frisa premium de 420 GSM ultra abrigada y suave, hombros caídos y capucha estructurada doble capa. Logotipo Neptune bordado en hilo cian en el pecho."
+  },
+  {
+    "id": "nep-w4",
+    "sku": "NEP-W04",
+    "name": "PANTALÓN PARACHUTE \"NEBULA LOW-RISE\"",
+    "gender": "mujer",
+    "category": "pantalones",
+    "categoryLabel": "Parachute Pants Ripstop",
+    "price": 62000,
+    "oldPrice": null,
+    "img": "assets/neptune_parachute_pants_women.jpg",
+    "badge": "TRENDING",
+    "colors": [
+      "Gris Plata",
+      "Azul Neptuno",
+      "Negro Táctico"
+    ],
+    "colorImages": {
+      "Gris Plata": "assets/neptune_parachute_pants_women.jpg",
+      "Azul Neptuno": "assets/neptune_parachute_pants_women_blue.jpg",
+      "Negro Táctico": "assets/neptune_parachute_pants_women_black.jpg"
+    },
+    "colorHex": {
+      "Gris Plata": "#CBD5E1",
+      "Azul Neptuno": "#1E3A8A",
+      "Negro Táctico": "#0F172A"
+    },
+    "stock": {
+      "S": 4,
+      "M": 6,
+      "L": 4,
+      "XL": 0
+    },
+    "desc": "Pantalón parachute ultra liviano en nylon ripstop técnico hidro-repelente. Calce balloon relajado con tancas elásticas ajustables en cintura y tobillos para modular la silueta de tiro medio o bajo."
+  },
+  {
+    "id": "nep-w5",
+    "sku": "NEP-W05",
+    "name": "JEAN WIDE LEG \"COSMIC BLUE\" 13 OZ",
+    "gender": "mujer",
+    "category": "pantalones",
+    "categoryLabel": "Denim Baggy 13 oz",
+    "price": 69000,
+    "oldPrice": 78000,
+    "img": "assets/neptune_wide_leg_jeans_women.jpg",
+    "badge": "12% OFF",
+    "colors": [
+      "Celeste Lavado",
+      "Azul Índigo"
+    ],
+    "colorImages": {
+      "Celeste Lavado": "assets/neptune_wide_leg_jeans_women.jpg",
+      "Azul Índigo": "assets/neptune_wide_leg_jeans_women_indigo.jpg"
+    },
+    "colorHex": {
+      "Celeste Lavado": "#93C5FD",
+      "Azul Índigo": "#1E3A5F"
+    },
+    "stock": {
+      "S": 3,
+      "M": 7,
+      "L": 4,
+      "XL": 1
+    },
+    "desc": "Denim rígido 100% algodón de 13 oz con lavado vintage celeste y sutiles desgastes. Tiro medio-alto con caída recta amplia wide leg, remaches grabados y parche de cuero sintético Neptune en cintura trasera."
+  },
+  {
+    "id": "nep-w6",
+    "sku": "NEP-W06",
+    "name": "CAMPERA BOMBER CROP \"ORBITAL BOMBER\"",
+    "gender": "mujer",
+    "category": "camperas",
+    "categoryLabel": "Bomber Jacket Crop",
+    "price": 118000,
+    "oldPrice": null,
+    "img": "assets/neptune_crop_bomber_women.jpg",
+    "badge": "EDICIÓN LIMITADA",
+    "colors": [
+      "Negro Satén",
+      "Verde Espacial"
+    ],
+    "colorImages": {
+      "Negro Satén": "assets/neptune_crop_bomber_women.jpg",
+      "Verde Espacial": "assets/neptune_crop_bomber_women_olive.jpg"
+    },
+    "colorHex": {
+      "Negro Satén": "#090D16",
+      "Verde Espacial": "#365314"
+    },
+    "stock": {
+      "S": 2,
+      "M": 4,
+      "L": 3,
+      "XL": 0
+    },
+    "desc": "Campera estilo bomber de vuelo en satén técnico con relleno térmico siliconado y forrería interior contrastada. Cuello, puños y bajo en rib elástico de alta densidad. Bolsillo en manga izquierda con parche espacial Neptune."
+  }
+]

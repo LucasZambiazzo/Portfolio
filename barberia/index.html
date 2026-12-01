@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zambiazzo Barber Club | Turnos Online</title>
+  <meta name="description"
+    content="Reserva tu turno de barbería de manera rápida y sencilla. Cortes de cabello, barba y colorimetría con los mejores profesionales.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="styles.css?v=4.5">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- HEADER FIXED WRAPPER -->
+  <header class="header-fixed-wrapper">
+    <!-- ADMIN MODE BANNER & NOTIFICATION SIMULATOR TOOLBAR -->
+    <div class="admin-mode-bar" style="display: none;">
+      <div class="container"
+        style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span><strong>Modo Administrador Activo:</strong> Cada reserva enviará una notificación directa al WhatsApp
+          del barbero seleccionado.</span>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <label for="admin-whatsapp-override" style="font-size: 0.8rem; color: var(--text-main);">Tu WhatsApp para
+            Probar:</label>
+          <input type="text" id="admin-whatsapp-override" value="+54 9 336 431-2691" placeholder="Ej: +54 9 336 431-2691"
+            style="padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.5); color: white; font-size: 0.8rem; width: 170px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container navbar-container">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <i data-lucide="scissors"></i>
+          </div>
+          <span>ZAMBIAZZO <span class="text-gold">BARBER</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#barberos">Barberos</a></li>
+          <li><a href="#turnero">Reservar Turno</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-outline btn-sm" id="open-my-turnos">
+            <i data-lucide="calendar"></i> Mis Turnos
+          </button>
+          <a href="#turnero" class="btn btn-primary btn-sm">
+            Reservar Turno
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">
+          RESERVAS ONLINE — SAN NICOLÁS
+        </div>
+        <h1 class="hero-title">
+          Cortes de precisión y<br>
+          <span class="text-gold">ritual de barba tradicional.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Elegí tu corte, tu barbero favorito y reservá tu horario en menos de 1 minuto sin necesidad de llamadas ni
+          esperas.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#turnero" class="btn btn-primary">
+            <i data-lucide="calendar-plus"></i> Sacar Turno Ahora
+          </a>
+          <a href="#servicios" class="btn btn-outline">
+            Ver Servicios & Precios
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>3</h4>
+            <p>Barberos Expertos</p>
+          </div>
+          <div class="stat-item">
+            <h4>4.9 ★</h4>
+            <p>Calificación Clientes</p>
+          </div>
+          <div class="stat-item">
+            <h4>+2.500</h4>
+            <p>Turnos Agendados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICIOS SECTION -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Opciones de Corte</span>
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">Precios claros y transparentes. Sin sorpresas al finalizar.</p>
+      </div>
+
+      <div class="services-grid" id="services-cards-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BARBEROS SECTION -->
+  <section class="section" id="barberos" style="background: rgba(255, 255, 255, 0.01);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">El Equipo</span>
+        <h2 class="section-title">Elegí a tu Barbero</h2>
+        <p class="section-subtitle">Profesionales dedicados a cuidar cada detalle de tu imagen.</p>
+      </div>
+
+      <div class="barbers-grid" id="barbers-cards-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TURNERO WIZARD SECTION -->
+  <section class="section booking-section" id="turnero">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Reserva Online</span>
+        <h2 class="section-title">Agendá tu Cita</h2>
+        <p class="section-subtitle">Completá los pasos para confirmar tu lugar en nuestro sillón.</p>
+      </div>
+
+      <div class="wizard-container">
+        <!-- Steps Indicator -->
+        <div class="wizard-steps">
+          <div class="wizard-step active" data-step="1">
+            <span class="step-num">1</span>
+            <span>Servicio</span>
+          </div>
+          <div class="wizard-step" data-step="2">
+            <span class="step-num">2</span>
+            <span>Barbero</span>
+          </div>
+          <div class="wizard-step" data-step="3">
+            <span class="step-num">3</span>
+            <span>Fecha & Hora</span>
+          </div>
+          <div class="wizard-step" data-step="4">
+            <span class="step-num">4</span>
+            <span>Confirmar</span>
+          </div>
+        </div>
+
+        <!-- Wizard Body -->
+        <div class="wizard-body">
+
+          <!-- STEP 1: SERVICIO -->
+          <div class="wizard-pane active" id="pane-1">
+            <h3 class="pane-title">1. Seleccioná el servicio</h3>
+            <p class="pane-subtitle">Hacé clic en el corte o combo que deseas realizarte.</p>
+
+            <div class="options-grid" id="wizard-services-options">
+              <!-- JS rendered service options -->
+            </div>
+
+            <div class="wizard-footer" style="justify-content: flex-end;">
+              <button class="btn btn-primary" id="btn-to-step-2" disabled>
+                Siguiente: Elegir Barbero <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: BARBERO -->
+          <div class="wizard-pane" id="pane-2">
+            <h3 class="pane-title">2. Seleccioná el barbero</h3>
+            <p class="pane-subtitle">¿Tenés preferencia por algún profesional o querés el primero libre?</p>
+
+            <div class="barber-options" id="wizard-barbers-options">
+              <!-- JS rendered barber options -->
+            </div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" id="btn-back-to-1">
+                <i data-lucide="arrow-left"></i> Volver
+              </button>
+              <button class="btn btn-primary" id="btn-to-step-3" disabled>
+                Siguiente: Fecha & Hora <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: FECHA & HORA -->
+          <div class="wizard-pane" id="pane-3">
+            <h3 class="pane-title">3. Seleccioná día y horario</h3>
+            <p class="pane-subtitle">Elegí la fecha deseada y seleccioná tu horario preferido.</p>
+
+            <div class="datetime-container">
+              <!-- DATE SELECTION -->
+              <div class="date-selector-wrapper">
+                <label for="date-native-picker" class="section-sublabel">
+                  <i data-lucide="calendar"></i> 1. Fecha del Turno
+                </label>
+
+                <div class="date-input-container">
+                  <input type="date" id="date-native-picker" class="custom-date-input">
+                </div>
+
+                <div class="quick-date-shortcuts" id="quick-date-shortcuts">
+                  <!-- JS rendered quick shortcuts: HOY, MAÑANA, PASADO -->
+                </div>
+              </div>
+
+              <!-- TIME SLOTS SEPARATION (MORNING & AFTERNOON) -->
+              <div class="time-selector-wrapper">
+                <label class="section-sublabel"><i data-lucide="clock"></i> 2. Horarios Disponibles</label>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); margin-top: -6px; margin-bottom: 14px;">
+                  <i data-lucide="info" style="width: 14px; height: 14px; color: var(--accent-gold);"></i>
+                  <span>Para hoy se requiere un mínimo de 45 min de anticipación.</span>
+                </div>
+
+                <div class="time-period-group">
+                  <span class="period-title"><i data-lucide="sun"></i> Turno Mañana</span>
+                  <div class="slots-grid-group" id="slots-morning-container">
+                    <!-- JS rendered morning slots -->
+                  </div>
+                </div>
+
+                <div class="time-period-group" style="margin-top: 16px;">
+                  <span class="period-title"><i data-lucide="moon"></i> Turno Tarde</span>
+                  <div class="slots-grid-group" id="slots-afternoon-container">
+                    <!-- JS rendered afternoon slots -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <button class="btn btn-outline" id="btn-back-to-2">
+                <i data-lucide="arrow-left"></i> Volver
+              </button>
+              <button class="btn btn-primary" id="btn-to-step-4" disabled>
+                Siguiente: Confirmar <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- STEP 4: CONFIRMACION -->
+          <div class="wizard-pane" id="pane-4">
+            <h3 class="pane-title">4. Confirmación y Tus Datos</h3>
+            <p class="pane-subtitle">Revisá el resumen e ingresá tus datos de contacto.</p>
+
+            <!-- Summary Card -->
+            <div class="booking-summary-card">
+              <div class="summary-row">
+                <span>Servicio:</span>
+                <strong id="summary-service-name">-</strong>
+              </div>
+              <div class="summary-row">
+                <span>Barbero:</span>
+                <strong id="summary-barber-name">-</strong>
+              </div>
+              <div class="summary-row">
+                <span>Fecha & Hora:</span>
+                <strong id="summary-datetime">-</strong>
+              </div>
+              <div class="summary-row">
+                <span>Duración estimada:</span>
+                <span id="summary-duration">-</span>
+              </div>
+              <div class="summary-row">
+                <span>Total a pagar en el local:</span>
+                <strong id="summary-total-price">$0</strong>
+              </div>
+            </div>
+
+            <!-- Customer Form -->
+            <form id="booking-form" style="margin-top: 24px;">
+              <div class="form-row-grid">
+                <div class="form-group">
+                  <label for="client-name">Nombre y Apellido *</label>
+                  <input type="text" id="client-name" class="form-input" placeholder="Ej: Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                  <label for="client-phone">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="client-phone" class="form-input" placeholder="Ej: +54 9 336 431-2691" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="client-notes">Notas o especificaciones (opcional)</label>
+                <input type="text" id="client-notes" class="form-input"
+                  placeholder="Ej: Preferencia de desvanecido medio, degradado bajo, etc.">
+              </div>
+
+              <div class="wizard-footer">
+                <button type="button" class="btn btn-outline" id="btn-back-to-3">
+                  <i data-lucide="arrow-left"></i> Volver
+                </button>
+                <button type="submit" class="btn btn-primary" id="btn-confirm-booking" style="background: #25d366; border-color: #22c55e;">
+                  <i data-lucide="message-circle"></i> Confirmar y Enviar por WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACION & CONTACTO -->
+  <section class="section" id="ubicacion">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Encontranos</span>
+        <h2 class="section-title">Ubicación & Horarios</h2>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center;">
+        <div
+          style="background: var(--bg-card); padding: 32px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+          <h3 style="font-size: 1.4rem; margin-bottom: 20px;" class="text-gold">Zambiazzo Barber Club</h3>
+
+          <div style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div style="color: var(--accent-gold);"><i data-lucide="map-pin"></i></div>
+            <div>
+              <strong>Dirección</strong>
+              <p style="color: var(--text-muted);">Av. San Martín 1420, Centro</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
+            <div style="color: var(--accent-gold);"><i data-lucide="clock"></i></div>
+            <div>
+              <strong>Horarios de Atención</strong>
+              <p style="color: var(--text-muted);">Lunes a Sábados: 09:00 hs - 20:30 hs</p>
+              <p style="color: var(--text-muted);">Domingos: Cerrado</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; align-items: flex-start;">
+            <div style="color: var(--accent-gold);"><i data-lucide="phone"></i></div>
+            <div>
+              <strong>Contacto directo</strong>
+              <p style="color: var(--text-muted);">WhatsApp: +54 9 336 431-2691</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color); overflow: hidden; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;">
+          <div
+            style="width: 60px; height: 60px; background: var(--accent-gold-glow); color: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 16px;">
+            <i data-lucide="navigation"></i>
+          </div>
+          <h3>Zona Centro</h3>
+          <p style="color: var(--text-muted); margin: 8px 0 20px;">Estacionamiento exclusivo para clientes disponible.
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+San+Martin+1420+San+Nicolas+de+los+Arroyos" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            <i data-lucide="external-link"></i> Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo" style="margin-bottom: 16px;">
+            <div class="logo-icon"><i data-lucide="scissors"></i></div>
+            <span>ZAMBIAZZO <span class="text-gold">BARBER</span></span>
+          </a>
+          <p>Tu barbería de confianza con el mejor servicio y agendamiento sin demoras.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#barberos">Barberos</a></li>
+            <li><a href="#turnero">Reservar Turno</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto &amp; Redes</h4>
+          <ul>
+            <li><i data-lucide="instagram"></i> @zambiazzo.barber</li>
+            <li><a href="https://wa.me/5493364312691?text=Hola!%20Quisiera%20consultar%20por%20un%20turno%20en%20Zambiazzo%20Barber%20Club." target="_blank" rel="noopener"><i data-lucide="message-square"></i> WhatsApp reservas</a></li>
+            <li><a href="mailto:lucaszambiazzoo@gmail.com"><i data-lucide="mail"></i> lucaszambiazzoo@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Zambiazzo Barber Club. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CONFIRMACION SUCCESS -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-card">
+      <button class="modal-top-close" id="modal-top-close-btn" aria-label="Cerrar">&times;</button>
+      <div class="modal-icon">
+        <i data-lucide="check"></i>
+      </div>
+      <h3 style="font-size: 1.5rem; margin-bottom: 8px;">¡Turno Agendado con Éxito!</h3>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+        Tu turno quedó reservado en nuestro sistema. Te redirigimos a WhatsApp para que le envíes el mensaje directo a tu barbero.
+      </p>
+
+      <div class="booking-summary-card" style="text-align: left; margin-bottom: 24px;">
+        <div class="summary-row">
+          <span>Cliente:</span>
+          <strong id="modal-client-name">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>Servicio:</span>
+          <strong id="modal-service-name">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>Barbero Asignado:</span>
+          <strong id="modal-barber-name">-</strong>
+        </div>
+        <div class="summary-row">
+          <span>Fecha y Hora:</span>
+          <strong id="modal-datetime">-</strong>
+        </div>
+        <div class="summary-row"
+          style="background: rgba(37, 211, 102, 0.12); padding: 10px 12px; border-radius: 8px; margin-top: 10px; flex-direction: column; align-items: flex-start; gap: 4px;">
+          <span style="font-size: 0.85rem; color: #15803d; font-weight: 700;">Mensaje para el Barbero:</span>
+          <strong id="modal-target-whatsapp" style="color: #16a34a; font-size: 0.88rem;">Se abrirá el chat de WhatsApp con el mensaje ya redactado.</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#" id="modal-whatsapp-btn" target="_blank" class="btn btn-primary"
+          style="background: #25d366; color: white; font-weight: 800; border-color: #22c55e; font-size: 1rem; padding: 14px 20px;">
+          <i data-lucide="message-circle"></i> Enviar Mensaje a <span id="modal-btn-barber-name">Barbero</span> por WhatsApp
+        </a>
+        <button class="btn btn-outline" id="modal-close-btn" style="margin-top: 4px;">
+          Aceptar y Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DRAWER: MIS TURNOS -->
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="drawer" id="my-turnos-drawer">
+    <div class="drawer-header">
+      <h3 style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="calendar" class="text-gold"></i> Mis Turnos
+      </h3>
+      <button id="close-drawer" style="color: var(--text-muted); font-size: 1.5rem;">&times;</button>
+    </div>
+    <div class="drawer-body" id="my-turnos-list">
+      <!-- Dynamically filled with turnos from localStorage -->
+    </div>
+  </div>
+
+  <script src="app.js?v=4.6"></script>
+  <script>
+    // Initialize icons
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

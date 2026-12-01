@@ -1,0 +1,26 @@
+{
+  "name": "lucas-zambiazzo-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio comercial de Lucas Zambiazzo con 3 sistemas web en vivo: E-Commerce de Indumentaria (NEPTUNE™ + API Node.js), Menú Digital Gastronómico y Turnero Online de Barbería.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "ecommerce",
+    "nodejs",
+    "express",
+    "vercel",
+    "mercadopago"
+  ],
+  "author": "Lucas Zambiazzo",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mercadopago": "^2.0.15"
+  }
+}

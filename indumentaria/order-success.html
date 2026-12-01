@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprobante de Pedido | NEPTUNE™ Official Store</title>
+  <meta name="description" content="Comprobante de compra y seguimiento de tu orden en NEPTUNE™ Streetwear Archive.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8.4">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .success-page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+    .receipt-container {
+      max-width: 760px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      width: 100%;
+    }
+    .receipt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    .receipt-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #10B981, var(--accent-neptune), #6366F1);
+    }
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .status-icon-bubble {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid #10B981;
+      color: #10B981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+    }
+    .status-icon-bubble.pending {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: #F59E0B;
+      color: #F59E0B;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+    }
+    .receipt-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: #F8FAFC;
+    }
+    .receipt-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .order-number-pill {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-neptune);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+    }
+    .receipt-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 28px 0;
+      padding: 18px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .timeline-step.active {
+      color: #10B981;
+      font-weight: 700;
+    }
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .timeline-step.active .timeline-dot {
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+    .receipt-section {
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+    }
+    .receipt-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-neptune);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .receipt-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .receipt-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .receipt-item-img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .receipt-item-info {
+      flex: 1;
+    }
+    .receipt-item-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #F8FAFC;
+    }
+    .receipt-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .receipt-item-price {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #F8FAFC;
+      font-family: var(--font-heading);
+    }
+    .totals-table {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+    .totals-table tr td {
+      padding: 6px 0;
+      color: var(--text-muted);
+    }
+    .totals-table tr td:last-child {
+      text-align: right;
+      color: #F8FAFC;
+      font-weight: 600;
+    }
+    .totals-table tr.total-row td {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #F8FAFC;
+      font-family: var(--font-heading);
+    }
+    .totals-table tr.total-row td:last-child {
+      color: var(--accent-neptune);
+    }
+    .bank-transfer-box {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+    }
+    .bank-transfer-box strong {
+      color: #F8FAFC;
+    }
+    .receipt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .receipt-actions > * {
+      min-height: 50px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-receipt-back {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #F8FAFC !important;
+    }
+    .btn-receipt-back:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #FFFFFF !important;
+    }
+    @media (min-width: 600px) {
+      .receipt-actions {
+        flex-direction: row;
+      }
+      .receipt-actions > * {
+        flex: 1;
+      }
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .cosmos-backdrop, .site-header, .receipt-actions, .promo-ticker {
+        display: none !important;
+      }
+      .receipt-card {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+      }
+      .receipt-card * {
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AMBIENT SPACE NEBULA & STARFIELD BACKDROP -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="nebula-orb nebula-cyan"></div>
+    <div class="nebula-orb nebula-indigo"></div>
+    <div class="starfield-layer"></div>
+  </div>
+
+  <div class="success-page-wrapper">
+    <!-- SIMPLE HEADER -->
+    <header class="site-header" style="position: relative;">
+      <div class="container header-inner" style="justify-content: center;">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-logo-row">
+            <span class="planet-icon-ring"></span>
+            <span class="brand-name">NEPTUNE<sup style="font-size: 0.55em; color: var(--accent-neptune);">™</sup></span>
+          </div>
+          <span class="brand-sub">STREETWEAR ARCHIVE</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="receipt-container">
+      <div class="receipt-card" id="receipt-card-content">
+        <div style="text-align: center; padding: 40px 0;">
+          <p style="color: var(--text-muted);">Cargando comprobante oficial del servidor...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId') || 'NEP-261104-DEMO';
+      const statusParam = urlParams.get('status') || 'approved';
+      const isSimulated = urlParams.get('simulated') === 'true';
+
+      const container = document.getElementById('receipt-card-content');
+
+      let order = null;
+
+      try {
+        const res = await fetch(`/api/orders/${orderId}`);
+        if (res.ok) {
+          const data = await res.json();
+          order = data.order;
+        }
+      } catch (err) {
+        console.warn('No se pudo conectar a la API, usando datos locales:', err);
+      }
+
+      // Check localStorage cached order (for static deployments like Netlify Drop)
+      if (!order) {
+        try {
+          const cached = localStorage.getItem('neptune_latest_order');
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && (parsed.id === orderId || !orderId || orderId.includes('DEMO'))) {
+              order = parsed;
+            }
+          }
+        } catch (e) { }
+      }
+
+      // Fallback order structure if created locally
+      if (!order) {
+        order = {
+          id: orderId,
+          createdAt: new Date().toISOString(),
+          status: statusParam === 'approved' ? 'PAGADO' : 'PENDIENTE',
+          paymentStatus: statusParam === 'approved' ? 'approved' : 'pending',
+          paymentMethod: 'Mercado Pago / Tarjeta Online',
+          paymentId: 'PAY-MP-' + Date.now(),
+          authorizationCode: 'AUT-' + Math.floor(100000 + Math.random() * 900000),
+          customer: {
+            name: 'Cliente Neptune',
+            email: 'cliente@neptune.com',
+            phone: '+54 9 336 431-2691',
+            address: 'Av. Savio 450, San Nicolás',
+            postalCode: '2900'
+          },
+          shipping: {
+            method: 'Envío Andreani / Correo Argentino',
+            cost: 0
+          },
+          items: [
+            {
+              id: 'nep-2',
+              name: 'REMERA OVERSIZE "NEBULA BACK-PRINT" 300 GSM',
+              price: 38500,
+              quantity: 1,
+              size: 'L',
+              color: 'Azul Cobalto',
+              img: 'assets/remera_acid_wash_blue.jpg'
+            }
+          ],
+          pricing: {
+            subtotal: 38500,
+            discount: 0,
+            shippingCost: 0,
+            total: 38500,
+            installments: '6 cuotas sin interés'
+          }
+        };
+      }
+
+      const isApproved = order.paymentStatus === 'approved' || order.status === 'PAGADO';
+      const formattedTotal = '$' + Number(order.pricing?.total || 0).toLocaleString('es-AR');
+      const formattedSubtotal = '$' + Number(order.pricing?.subtotal || 0).toLocaleString('es-AR');
+      const formattedDiscount = order.pricing?.discount ? '-$' + Number(order.pricing.discount).toLocaleString('es-AR') : '$0';
+      const formattedShipping = order.shipping?.cost > 0 ? '$' + Number(order.shipping.cost).toLocaleString('es-AR') : 'GRATIS';
+
+      // Build WhatsApp share link
+      const waNumber = '5493364312691';
+      const waMsg = encodeURIComponent(
+        `🪐 *NEPTUNE™ STREETWEAR — COMPROBANTE DE PAGO*\n\n` +
+        `Hola! Acabo de completar el pedido *#${order.id}* en la tienda online.\n` +
+        `• Estado: *${isApproved ? 'PAGO APROBADO ✅' : 'PENDIENTE DE PAGO ⏳'}*\n` +
+        `• Total: *${formattedTotal}*\n` +
+        `• Medio de Pago: ${order.paymentMethod}\n` +
+        (order.authorizationCode ? `• Cód. Autorización: ${order.authorizationCode}\n` : '') +
+        `• Cliente: ${order.customer?.name || 'Cliente'}\n` +
+        `• Dirección: ${order.customer?.address || 'A convenir'}\n\n` +
+        `Quedo a la espera del despacho y número de seguimiento. Gracias!`
+      );
+      const waUrl = `https://wa.me/${waNumber}?text=${waMsg}`;
+
+      container.innerHTML = `
+        <div class="receipt-header">
+          <div class="status-icon-bubble ${isApproved ? '' : 'pending'}">
+            <i data-lucide="${isApproved ? 'check-check' : 'clock'}" style="width: 34px; height: 34px;"></i>
+          </div>
+          <h1 class="receipt-title">${isApproved ? '¡Pago Aprobado con Éxito!' : '¡Pedido Registrado con Éxito!'}</h1>
+          <p class="receipt-sub">${isApproved ? 'Tu orden fue procesada y confirmada por el servidor.' : 'Completá la transferencia para comenzar la preparación de tu paquete.'}</p>
+          <div class="order-number-pill">ORDEN: #${order.id}</div>
+        </div>
+
+        <div class="receipt-timeline">
+          <div class="timeline-step active">
+            <div class="timeline-dot"></div>
+            <span>Confirmada</span>
+          </div>
+          <div class="timeline-step ${isApproved ? 'active' : ''}">
+            <div class="timeline-dot"></div>
+            <span>En Preparación</span>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot"></div>
+            <span>Despachado</span>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot"></div>
+            <span>Entregado</span>
+          </div>
+        </div>
+
+        <!-- PAYMENT DETAILS -->
+        <div class="receipt-section">
+          <div class="receipt-section-title">
+            <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i>
+            <span>Detalles del Pago & Transacción</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; font-size: 0.85rem;">
+            <div>
+              <span style="color: var(--text-muted); display: block; font-size: 0.78rem;">Medio de Pago:</span>
+              <strong style="color: #F8FAFC;">${order.paymentMethod}</strong>
+            </div>
+            <div>
+              <span style="color: var(--text-muted); display: block; font-size: 0.78rem;">Estado Transacción:</span>
+              <strong style="color: ${isApproved ? '#10B981' : '#F59E0B'};">${isApproved ? 'APROBADO // ACREDITADO' : 'PENDIENTE DE ACREDITACIÓN'}</strong>
+            </div>
+            ${order.authorizationCode ? `
+              <div>
+                <span style="color: var(--text-muted); display: block; font-size: 0.78rem;">Código de Autorización:</span>
+                <strong style="color: var(--accent-neptune); font-family: monospace;">${order.authorizationCode}</strong>
+              </div>
+            ` : ''}
+            ${order.paymentId ? `
+              <div>
+                <span style="color: var(--text-muted); display: block; font-size: 0.78rem;">ID de Transacción:</span>
+                <span style="color: #94A3B8; font-family: monospace;">${order.paymentId}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          ${!isApproved ? `
+            <div class="bank-transfer-box">
+              <strong style="color: var(--accent-neptune); display: block; margin-bottom: 6px;">Datos para Transferir (15% OFF aplicado):</strong>
+              <p>• <strong>Alias:</strong> <code>neptune.streetwear.mp</code></p>
+              <p>• <strong>CBU:</strong> <code>0000003100094829104928</code></p>
+              <p>• <strong>Titular:</strong> Neptune Streetwear (Lucas Zambiazzo)</p>
+              <p>• <strong>Monto exacto a transferir:</strong> <strong style="color: #34D399;">${formattedTotal}</strong></p>
+              <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.8rem;">Enviá el comprobante tocando el botón de WhatsApp abajo para acelerar el empaquetado.</p>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- ITEMS BREAKDOWN -->
+        <div class="receipt-section">
+          <div class="receipt-section-title">
+            <i data-lucide="package" style="width: 16px; height: 16px;"></i>
+            <span>Prendas Compradas (${order.items?.length || 0})</span>
+          </div>
+          <div class="receipt-items-list">
+            ${(order.items || []).map(item => `
+              <div class="receipt-item-row">
+                <img src="${item.img || 'assets/remera_boxy_eclipse.jpg'}" alt="${item.name}" class="receipt-item-img">
+                <div class="receipt-item-info">
+                  <div class="receipt-item-name">${item.name}</div>
+                  <div class="receipt-item-meta">Talle: <strong>${item.size}</strong> • Color: <strong>${item.color}</strong> • Cant: <strong>${item.quantity}</strong></div>
+                </div>
+                <div class="receipt-item-price">$${(Number(item.price) * Number(item.quantity)).toLocaleString('es-AR')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- TOTALS & SHIPPING ADDRESS -->
+        <div class="receipt-section">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+            <div>
+              <div class="receipt-section-title">
+                <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i>
+                <span>Destino de Envío</span>
+              </div>
+              <p style="font-size: 0.86rem; color: #F8FAFC; margin-bottom: 4px;"><strong>${order.customer?.name || 'Cliente'}</strong></p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">${order.customer?.address || 'Dirección no especificada'}</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">CP: ${order.customer?.postalCode || 'N/A'}</p>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">WhatsApp: ${order.customer?.phone || 'N/A'}</p>
+            </div>
+
+            <div>
+              <div class="receipt-section-title">
+                <i data-lucide="receipt" style="width: 16px; height: 16px;"></i>
+                <span>Resumen de Cobro</span>
+              </div>
+              <table class="totals-table">
+                <tr>
+                  <td>Subtotal Prendas:</td>
+                  <td>${formattedSubtotal}</td>
+                </tr>
+                ${order.pricing?.discount ? `
+                  <tr>
+                    <td>Descuento Promocional:</td>
+                    <td style="color: #34D399;">${formattedDiscount}</td>
+                  </tr>
+                ` : ''}
+                <tr>
+                  <td>Envío a Domicilio:</td>
+                  <td>${formattedShipping}</td>
+                </tr>
+                <tr class="total-row">
+                  <td>TOTAL ABONADO:</td>
+                  <td>${formattedTotal}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="receipt-actions">
+          <a href="${waUrl}" target="_blank" class="btn-checkout-wa">
+            <i data-lucide="message-circle" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+            <span>${isApproved ? 'Enviar por WhatsApp' : 'Informar Transferencia'}</span>
+          </a>
+          <button type="button" class="btn-outline-cosmos" onclick="window.print()">
+            <i data-lucide="printer" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+            <span>Descargar / Imprimir</span>
+          </button>
+          <a href="index.html" class="btn-receipt-back">
+            <i data-lucide="arrow-left" style="width: 17px; height: 17px; flex-shrink: 0;"></i>
+            <span>Seguir Navegando</span>
+          </a>
+        </div>
+
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px dashed rgba(148, 163, 184, 0.18); text-align: center; font-size: 0.75rem; color: var(--text-muted); line-height: 1.55;">
+          <strong style="color: #94A3B8; letter-spacing: 0.04em;">COMPROBANTE DE ORDEN DE COMPRA INTERNA • DOCUMENTO NO VÁLIDO COMO FACTURA FISCAL (X)</strong><br>
+          Válido como constancia oficial de reserva de pedido, garantía de fabricación y gestión de cambios dentro de los 30 días corridos con etiqueta original.<br>
+          Defensa de las y los Consumidores (Ley 24.240) • Derecho de revocación de compra dentro de los 10 días corridos (Res. 424/2020).
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+    <footer class="site-footer" style="margin-top: auto;">
+      <div class="container footer-bottom">
+        <p>© 2026 NEPTUNE™ Streetwear Archive. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+

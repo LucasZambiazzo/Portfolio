@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luzam Burgers & Pizzas | Menú Digital & Pedidos Online</title>
+  <meta name="description" content="Smash Burgers artesanales, pizzas de molde y papas cargadas. Pedí online con delivery rápido o retiro en local.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="stylesheet" href="styles.css?v=3.5">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ADMIN MODE BANNER & NOTIFICATION SIMULATOR TOOLBAR -->
+  <div class="admin-mode-bar" style="display: none;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span><strong>Modo Administrador Activo:</strong> Los pedidos se enviarán a tu celular para probar el mensaje.</span>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <label for="admin-whatsapp-override" style="font-size: 0.8rem; color: #ffffff;">Tu WhatsApp para Probar:</label>
+        <input type="text" id="admin-whatsapp-override" value="+54 9 336 431-2691" style="padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.4); color: white; font-size: 0.8rem; width: 170px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- HYBRID HERO HEADER (SMASH DESIGN) -->
+  <header class="restaurant-header">
+
+    <div class="header-overlay"></div>
+    <div class="container header-content">
+      <div class="brand-logo">
+        <div class="brand-logo-text">LUZAM</div>
+      </div>
+      <div class="brand-info">
+        <h1>Luzam <span class="accent-text">Burgers & Pizzas</span></h1>
+        <p class="brand-tagline">Smash Burgers &amp; Pizzas de Autor</p>
+        <p style="font-size: 0.82rem; opacity: 0.9; margin-top: 4px;"><i data-lucide="map-pin" style="width: 14px; height: 14px; display: inline-block;"></i> Av. San Martín 1240, Centro</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="container">
+
+    <!-- ORDER TYPE TOGGLE CARD (DELIVERY / PARA RETIRAR) -->
+    <div class="order-type-card">
+      <div class="type-toggle-pills">
+        <button class="type-pill active" id="btn-type-delivery" data-type="delivery">
+          <i data-lucide="bike"></i> Delivery a domicilio
+        </button>
+        <button class="type-pill" id="btn-type-takeaway" data-type="takeaway">
+          <i data-lucide="shopping-bag"></i> Retiro en local
+        </button>
+      </div>
+
+      <div class="delivery-meta">
+        <div>
+          <span style="color: var(--text-muted);">Tiempo estimado:</span>
+          <strong style="color: var(--text-heading); margin-left: 4px;" id="delivery-time-label">30 - 45 min</strong>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span> Abierto Ahora
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por plato o ingrediente (ej: smash, bacon, fugazzeta)...">
+      </div>
+    </div>
+
+    <!-- CATEGORIES HORIZONTAL SLIDER -->
+    <div class="categories-slider-wrapper">
+      <div class="categories-slider" id="categories-slider">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- PRODUCTS MENU CONTAINER -->
+    <div id="menu-products-container">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+  </main>
+
+  <!-- COMPACT RESTAURANT FOOTER -->
+  <footer class="restaurant-footer">
+    <div class="container restaurant-footer-inner">
+      <div>
+        <strong>Luzam Burgers &amp; Pizzas</strong>
+        <span>Av. San Martín 1240, San Nicolás · Martes a Domingos de 19:30 a 23:45 hs</span>
+      </div>
+      <a href="https://wa.me/5493364312691?text=Hola%20Luzam!%20Quisiera%20hacer%20una%20consulta%20sobre%20el%20men%C3%BA." target="_blank" rel="noopener" class="restaurant-footer-wa">
+        <i data-lucide="message-circle" style="width: 15px; height: 15px;"></i>
+        <span>+54 9 336 431-2691</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BOTTOM BAR -->
+  <div class="floating-cart-bar" id="floating-cart-bar" style="display: none;">
+    <div class="cart-bar-left">
+      <div class="cart-count-badge" id="cart-bar-count">0</div>
+      <span>Ver mi pedido</span>
+    </div>
+    <div class="cart-bar-price" id="cart-bar-total">$0</div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="product-detail-modal">
+    <div class="item-modal-card">
+      <div class="modal-close-icon" id="close-detail-modal">
+        <i data-lucide="x"></i>
+      </div>
+      <div class="modal-img-container">
+        <img id="modal-product-img" src="" alt="Plato">
+      </div>
+      <div class="modal-body-content">
+        <h3 class="modal-item-title" id="modal-product-title">Nombre del Plato</h3>
+        <p class="modal-item-desc" id="modal-product-desc">Descripción de ingredientes y detalles del plato.</p>
+        <div class="modal-item-price" id="modal-product-price">$0</div>
+
+        <!-- Quantity Selector Pill -->
+        <div class="quantity-control-pill">
+          <button class="qty-btn" id="modal-qty-minus">-</button>
+          <span class="qty-number" id="modal-qty-val">1</span>
+          <button class="qty-btn" id="modal-qty-plus">+</button>
+        </div>
+
+        <!-- Extras Container (Rendered dynamically if product has extras) -->
+        <div id="modal-extras-section" style="display: none; margin-bottom: 18px;">
+          <label style="display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;">
+            Personalizá con Extras (opcional)
+          </label>
+          <div id="modal-extras-list" class="extras-list">
+            <!-- JS dynamically injects extras checkboxes -->
+          </div>
+        </div>
+
+        <!-- Customer Comments Field -->
+        <div class="form-group-comments">
+          <label for="modal-comments">Aclaraciones o notas (opcional)</label>
+          <textarea id="modal-comments" class="comments-textarea" placeholder="Ej: Sin cebolla, salsa aparte, medallón bien cocido..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer-sticky">
+        <!-- Add to Order Button -->
+        <button class="btn-add-to-order" id="btn-add-to-order">
+          <span>Agregar a mi pedido</span>
+          <span id="modal-add-total-price">$0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART CHECKOUT DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <button id="close-cart-drawer" class="btn-back-menu">
+        <i data-lucide="arrow-left"></i> Volver al menú
+      </button>
+      <h3 class="cart-header-title">Mi Pedido</h3>
+    </div>
+
+    <div class="cart-body">
+      <!-- Itemized Cart List -->
+      <div id="cart-items-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Coupon Discount Box -->
+      <div class="coupon-container">
+        <label>¿Tenés un cupón de descuento?</label>
+        <div class="coupon-row">
+          <input type="text" id="coupon-input" class="coupon-input" placeholder="Ej: LUZAM10">
+          <button class="btn-apply-coupon" id="btn-apply-coupon">Aplicar</button>
+        </div>
+        <p id="coupon-feedback" style="font-size: 0.8rem; margin-top: 6px; display: none;"></p>
+      </div>
+
+      <!-- Customer Checkout Details Form -->
+      <div style="margin-top: 24px;">
+        <h4 style="font-size: 1rem; margin-bottom: 12px; color: var(--text-heading);">Datos de entrega</h4>
+        
+        <div class="checkout-form-group">
+          <label for="checkout-name">Nombre y Apellido *</label>
+          <input type="text" id="checkout-name" class="checkout-input" placeholder="Ej: Lucas Zambiazzo" required>
+        </div>
+
+        <div class="checkout-form-group">
+          <label for="checkout-phone">Teléfono / WhatsApp *</label>
+          <input type="tel" id="checkout-phone" class="checkout-input" placeholder="Ej: +54 9 336 431-2691" required>
+        </div>
+
+        <div class="checkout-form-group" id="delivery-address-group">
+          <label for="checkout-address">Dirección de Entrega (Calle, Altura, Piso) *</label>
+          <input type="text" id="checkout-address" class="checkout-input" placeholder="Ej: San Martín 1420, 2B">
+        </div>
+
+        <div class="checkout-form-group">
+          <label for="checkout-payment">Forma de Pago *</label>
+          <select id="checkout-payment" class="checkout-input">
+            <option value="Efectivo al recibir">Efectivo al recibir</option>
+            <option value="MercadoPago / Transferencia">Transferencia / MercadoPago (Alias)</option>
+          </select>
+        </div>
+
+        <!-- In-Drawer Transfer / MercadoPago Alias Card (Visible if payment is Transferencia) -->
+        <div id="drawer-alias-container" style="display: none; background: rgba(59, 130, 246, 0.08); border: 1px dashed #3b82f6; border-radius: 8px; padding: 12px; margin-top: 10px; margin-bottom: 14px; text-align: center;">
+          <span style="font-size: 0.8rem; color: #2563eb; font-weight: 700; display: block; margin-bottom: 4px;">Datos para Transferencia / Mercado Pago:</span>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;">
+            <code style="font-size: 0.95rem; font-weight: 900; color: #1e3a8a; background: #ffffff; padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.3); font-family: monospace;">luzam.burgers.mp</code>
+            <button type="button" id="btn-copy-alias-drawer" style="background: #2563eb; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: var(--transition);">
+              <i data-lucide="copy" style="width: 14px; height: 14px;"></i> <span id="btn-copy-alias-drawer-text">Copiar</span>
+            </button>
+          </div>
+          <span style="font-size: 0.74rem; color: var(--text-muted); display: block; margin-top: 6px;">Titular: Lucas Zambiazzo • Enviar comprobante al WhatsApp</span>
+        </div>
+      </div>
+
+      <!-- Summary Breakdown -->
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0</span>
+        </div>
+        <div class="summary-line" id="summary-discount-row" style="display: none; color: #16a34a;">
+          <span>Descuento (10%)</span>
+          <span id="summary-discount">-$0</span>
+        </div>
+        <div class="summary-line" id="summary-delivery-row">
+          <span>Costo de Envío</span>
+          <span id="summary-delivery-fee">$1.500,00</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total</span>
+          <span id="summary-total">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer-wrapper">
+      <button class="cart-footer-btn" id="btn-confirm-whatsapp">
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE PEDIDO ENVIADO CON ÉXITO -->
+  <div class="modal-overlay" id="order-success-modal">
+    <div class="success-modal-card">
+      <div style="width: 64px; height: 64px; background: rgba(34, 197, 94, 0.15); color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="check-circle" style="width: 36px; height: 36px;"></i>
+      </div>
+      <h3 style="font-size: 1.4rem; color: var(--text-heading); margin-bottom: 8px;">¡Pedido Enviado a Cocina!</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">
+        Te redirigimos a WhatsApp para que envíes el detalle completo del pedido al local.
+      </p>
+
+      <div style="background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; text-align: left; margin-bottom: 20px; font-size: 0.88rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">Modalidad:</span>
+          <strong id="modal-order-type">-</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">Cliente:</span>
+          <strong id="modal-order-name">-</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">Forma de Pago:</span>
+          <strong id="modal-order-payment">-</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 1.05rem; color: var(--primary-red); font-weight: 800;">
+          <span>Total a Pagar:</span>
+          <span id="modal-order-total">$0</span>
+        </div>
+      </div>
+
+      <!-- Transfer / MercadoPago Alias Card (Visible if payment is Transferencia) -->
+      <div id="modal-alias-container" style="display: none; background: rgba(59, 130, 246, 0.08); border: 1px dashed #3b82f6; border-radius: 8px; padding: 12px; margin-bottom: 16px; text-align: center;">
+        <span style="font-size: 0.8rem; color: #2563eb; font-weight: 700; display: block; margin-bottom: 4px;">Datos para Transferencia / Mercado Pago:</span>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;">
+          <code id="alias-code-text" style="font-size: 0.95rem; font-weight: 900; color: #1e3a8a; background: #ffffff; padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.3); font-family: monospace;">luzam.burgers.mp</code>
+          <button type="button" id="btn-copy-alias" style="background: #2563eb; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: var(--transition);">
+            <i data-lucide="copy" style="width: 14px; height: 14px;"></i> <span id="btn-copy-alias-text">Copiar</span>
+          </button>
+        </div>
+        <span style="font-size: 0.74rem; color: var(--text-muted); display: block; margin-top: 6px;">Titular: Lucas Zambiazzo • Banco / MP</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#" id="modal-order-wa-btn" target="_blank" class="cart-footer-btn" style="background: #25d366; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; width: 100%;">
+          <i data-lucide="message-circle"></i> Abrir WhatsApp de Luzam
+        </a>
+        <button type="button" class="type-pill" id="btn-close-order-success" style="width: 100%; border: 1px solid var(--border-color); padding: 12px; font-weight: 600; cursor: pointer;">
+          Hacer otro pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=3.6"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

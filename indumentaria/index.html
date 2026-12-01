@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEPTUNE™ | Orbital Streetwear & Cosmic Archive — Tienda Oficial</title>
+  <meta name="description" content="NEPTUNE™ Streetwear inspirado en el cosmos y el gigante de hielo. Prendas heavyweight 280 y 450 GSM, 3 y 6 cuotas sin interés o 15% OFF por transferencia.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8.4">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- AMBIENT SPACE NEBULA & STARFIELD BACKDROP -->
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="nebula-orb nebula-cyan"></div>
+    <div class="nebula-orb nebula-indigo"></div>
+    <div class="starfield-layer"></div>
+  </div>
+
+  <!-- PORTFOLIO ADMIN & SIMULATION BAR (ONLY VISIBLE WHEN LOGGED IN AS ADMIN) -->
+  <div class="admin-Utility-bar" id="admin-utility-bar" style="display: none;">
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-left">
+        <span class="admin-pulse-dot"></span>
+        <span><strong>Modo Demo Portfolio (NEPTUNE™):</strong> Control de stock real, envíos y pedidos a tu WhatsApp.</span>
+      </div>
+      <div class="admin-bar-right">
+        <div class="admin-wa-group">
+          <label for="admin-whatsapp-override">WhatsApp Destino:</label>
+          <input type="text" id="admin-whatsapp-override" value="+54 9 336 431-2691">
+        </div>
+        <button type="button" class="btn-open-admin" id="btn-open-admin">
+          <i data-lucide="layout-dashboard" style="width: 14px; height: 14px;"></i>
+          <span>Panel Dueño (Vista Admin ↗)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO ANNOUNCEMENT TICKER -->
+  <div class="promo-ticker">
+    <div class="promo-ticker-content">
+      <span>DROP 04 DISPONIBLE</span>
+      <span>•</span>
+      <span>3 Y 6 CUOTAS SIN INTERÉS</span>
+      <span>•</span>
+      <span>15% OFF POR TRANSFERENCIA O EFECTIVO</span>
+      <span>•</span>
+      <button type="button" class="ticker-vip-btn" id="btn-open-vip-modal">CLUB VIP: 10% OFF EN TU PRIMERA COMPRA</button>
+    </div>
+  </div>
+
+  <!-- STICKY MAIN NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo">
+        <div class="brand-logo-row">
+          <span class="planet-icon-ring"></span>
+          <span class="brand-name">NEPTUNE<sup style="font-size: 0.55em; color: var(--accent-neptune);">™</sup></span>
+        </div>
+        <span class="brand-sub">STREETWEAR ARCHIVE</span>
+      </a>
+
+      <nav class="header-nav" id="header-nav">
+        <!-- COLECCIÓN DROPDOWN -->
+        <div class="nav-item-dropdown" data-nav="collection">
+          <button type="button" class="nav-link nav-dropdown-trigger" id="nav-link-collection" aria-expanded="false" aria-haspopup="true">
+            <span>Colección</span>
+            <i data-lucide="chevron-down" class="nav-chevron"></i>
+          </button>
+          <div class="nav-dropdown-menu mega-menu-collection">
+            <div class="dropdown-content-grid">
+              <div class="dropdown-col links-col">
+                <span class="dropdown-section-title">EXPLORAR ARCHIVE</span>
+                <ul class="dropdown-links-list">
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="all" data-cat="all">
+                      <span class="cat-link-title">Toda la Colección</span>
+                      <span class="cat-count-badge" id="dropdown-all-count">16</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="all" data-cat="remeras">
+                      <div>
+                        <span class="cat-link-title">Remeras & Tops</span>
+                        <span class="cat-sub-desc">Boxy, Fitted & Acid Wash</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="all" data-cat="hoodies">
+                      <div>
+                        <span class="cat-link-title">Hoodies & Buzos</span>
+                        <span class="cat-sub-desc">420 & 450 GSM Heavyweight</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="all" data-cat="pantalones">
+                      <div>
+                        <span class="cat-link-title">Pantalones & Denim</span>
+                        <span class="cat-sub-desc">Parachute, Cargo & Baggy</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="all" data-cat="camperas">
+                      <div>
+                        <span class="cat-link-title">Camperas & Abrigos</span>
+                        <span class="cat-sub-desc">Puffer North & Bomber</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="accesorios" data-cat="accesorios">
+                      <div>
+                        <span class="cat-link-title">Accesorios & Caps</span>
+                        <span class="cat-sub-desc">Dad Hats & Crossbody Bags</span>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="dropdown-col promo-col">
+                <div class="dropdown-promo-card" data-gender="all" data-cat="camperas" role="button" tabindex="0">
+                  <div class="promo-image-box">
+                    <img src="assets/campera_puffer_north.jpg?v=4" alt="Campera Puffer North" loading="lazy">
+                    <span class="promo-badge">DROP 04 DESTACADO</span>
+                  </div>
+                  <div class="promo-text-box">
+                    <h4>PUFFER "NORTH DOME" 3M</h4>
+                    <p>Outerwear térmico con microfibras y membrana repelente.</p>
+                    <div class="promo-action-row">
+                      <span class="promo-price">$138.000</span>
+                      <span class="promo-cta">Ver en catálogo <i data-lucide="arrow-right"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOMBRE DROPDOWN -->
+        <div class="nav-item-dropdown" data-nav="men">
+          <button type="button" class="nav-link nav-dropdown-trigger" id="nav-link-men" aria-expanded="false" aria-haspopup="true">
+            <span>Hombre</span>
+            <i data-lucide="chevron-down" class="nav-chevron"></i>
+          </button>
+          <div class="nav-dropdown-menu mega-menu-men">
+            <div class="dropdown-content-grid">
+              <div class="dropdown-col links-col">
+                <span class="dropdown-section-title">CATEGORÍAS HOMBRE</span>
+                <ul class="dropdown-links-list">
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="hombre" data-cat="all">
+                      <span class="cat-link-title">Ver Todo Hombre</span>
+                      <span class="cat-count-badge" id="dropdown-men-count">8</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="hombre" data-cat="remeras">
+                      <div>
+                        <span class="cat-link-title">Remeras Boxy</span>
+                        <span class="cat-sub-desc">280 & 300 GSM Algodón Peinado</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="hombre" data-cat="hoodies">
+                      <div>
+                        <span class="cat-link-title">Hoodies & Buzos</span>
+                        <span class="cat-sub-desc">450 GSM Heavyweight & Crewnecks</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="hombre" data-cat="pantalones">
+                      <div>
+                        <span class="cat-link-title">Jeans & Cargos</span>
+                        <span class="cat-sub-desc">Carpenter 14 Oz & Parachute</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="hombre" data-cat="camperas">
+                      <div>
+                        <span class="cat-link-title">Camperas & Abrigos</span>
+                        <span class="cat-sub-desc">Puffer Térmica & Varsity Club</span>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="dropdown-col promo-col">
+                <div class="dropdown-promo-card" data-gender="hombre" data-cat="remeras" role="button" tabindex="0">
+                  <div class="promo-image-box">
+                    <img src="assets/remera_boxy_eclipse.jpg?v=4" alt="Remera Boxy Triton Orbit" loading="lazy">
+                    <span class="promo-badge">BESTSELLER HOMBRE</span>
+                  </div>
+                  <div class="promo-text-box">
+                    <h4>REMERA BOXY "TRITON ORBIT"</h4>
+                    <p>Algodón pesado 280 gsm con calce estructurado y print mineral.</p>
+                    <div class="promo-action-row">
+                      <span class="promo-price">$34.000</span>
+                      <span class="promo-cta">Ver Remeras <i data-lucide="arrow-right"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MUJER DROPDOWN -->
+        <div class="nav-item-dropdown" data-nav="women">
+          <button type="button" class="nav-link nav-dropdown-trigger" id="nav-link-women" aria-expanded="false" aria-haspopup="true">
+            <span>Mujer</span>
+            <i data-lucide="chevron-down" class="nav-chevron"></i>
+          </button>
+          <div class="nav-dropdown-menu mega-menu-women">
+            <div class="dropdown-content-grid">
+              <div class="dropdown-col links-col">
+                <span class="dropdown-section-title">CATEGORÍAS MUJER</span>
+                <ul class="dropdown-links-list">
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="mujer" data-cat="all">
+                      <span class="cat-link-title">Ver Todo Mujer</span>
+                      <span class="cat-count-badge" id="dropdown-women-count">6</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="mujer" data-cat="remeras">
+                      <div>
+                        <span class="cat-link-title">Tops & Baby Tees</span>
+                        <span class="cat-sub-desc">Baby Tee Fitted 240 GSM & Oversize</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="mujer" data-cat="hoodies">
+                      <div>
+                        <span class="cat-link-title">Hoodies Crop</span>
+                        <span class="cat-sub-desc">420 GSM Frisa Térmica Cream</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="mujer" data-cat="pantalones">
+                      <div>
+                        <span class="cat-link-title">Parachute & Wide Leg</span>
+                        <span class="cat-sub-desc">Ripstop Técnico & Denim 13 Oz</span>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#catalogo-section" class="dropdown-cat-link" data-gender="mujer" data-cat="camperas">
+                      <div>
+                        <span class="cat-link-title">Camperas Bomber Crop</span>
+                        <span class="cat-sub-desc">Satinada Acolchada Térmica</span>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="dropdown-col promo-col">
+                <div class="dropdown-promo-card" data-gender="mujer" data-cat="remeras" role="button" tabindex="0">
+                  <div class="promo-image-box">
+                    <img src="assets/neptune_crop_tee_white.jpg?v=4" alt="Baby Tee Fitted Orbital" loading="lazy">
+                    <span class="promo-badge">NUEVO DROP FEMME</span>
+                  </div>
+                  <div class="promo-text-box">
+                    <h4>BABY TEE FITTED "ORBITAL"</h4>
+                    <p>Algodón rib 240 GSM peinado, calce cropped y bordado Neptune.</p>
+                    <div class="promo-action-row">
+                      <span class="promo-price">$29.500</span>
+                      <span class="promo-cta">Ver Tops Mujer <i data-lucide="arrow-right"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#lookbook-section" class="nav-link" id="nav-link-lookbook">Shop The Look</a>
+        <button type="button" class="nav-link-btn" id="nav-btn-track-order">Envíos</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-action-btn mobile-menu-btn" id="btn-open-mobile-nav" title="Menú de Navegación" aria-label="Abrir Menú">
+          <i data-lucide="menu"></i>
+        </button>
+        <button type="button" class="icon-action-btn user-account-btn" id="btn-open-auth" title="Mi Cuenta / Iniciar Sesión">
+          <i data-lucide="user" id="header-user-icon"></i>
+          <span class="user-logged-badge" id="header-user-initials" style="display: none;">LZ</span>
+        </button>
+        <button type="button" class="icon-action-btn" id="btn-open-wishlist" title="Mis Favoritos">
+          <i data-lucide="heart"></i>
+          <span class="action-badge" id="wishlist-count-badge" style="display: none;">0</span>
+        </button>
+        <button type="button" class="icon-action-btn cart-trigger-btn" id="btn-open-cart" title="Bolsa de Compra">
+          <i data-lucide="shopping-bag"></i>
+          <span class="action-badge cart-badge" id="header-cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COSMIC EDITORIAL HERO -->
+  <section class="hero-banner" id="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-tag">COLECCIÓN OTOÑO / INVIERNO — DROP 04</span>
+          <span class="eyebrow-code">HEAVYWEIGHT SERIES • EDICIÓN LIMITADA</span>
+        </div>
+        <h1 class="hero-title">PRENDAS HEAVYWEIGHT DE ARCHIVO.</h1>
+        <p class="hero-desc">
+          Inspirada en la atmósfera azul abisal del octavo planeta y el streetwear contemporáneo. Algodón pesado de 280 gsm y frisa térmica de 450 gsm con teñidos minerales, calce boxy relajado y lotes numerados.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#catalogo-section" class="btn-primary-neptune">
+            <span>Ver Colección</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <button type="button" class="btn-outline-cosmos" id="hero-btn-size-calc">
+            <i data-lucide="ruler"></i>
+            <span>Guía de Talles</span>
+          </button>
+        </div>
+
+        <div class="hero-perks">
+          <div class="perk-item">
+            <i data-lucide="credit-card"></i>
+            <div>
+              <strong>3 y 6 Cuotas Sin Interés</strong>
+              <span>Con todas las tarjetas bancarias</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <i data-lucide="percent"></i>
+            <div>
+              <strong>15% OFF en Transferencia</strong>
+              <span>Descuento directo en el checkout</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <i data-lucide="truck"></i>
+            <div>
+              <strong>Envío Gratis &gt; $95.000</strong>
+              <span>Despacho a todo el país en 24 hs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-featured-card" id="hero-featured-trigger">
+          <img src="assets/remera_boxy_eclipse.jpg?v=4" alt="Remera Boxy Triton Orbit" class="hero-featured-img">
+          <div class="hero-floating-tag">
+            <span class="tag-badge">DESTACADO DROP 04</span>
+            <strong>REMERA BOXY "TRITON ORBIT" 280 GSM</strong>
+            <span>Azul Abisal • Calce Boxy Pesado • Algodón 24/1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN STORE CATALOG & ADVANCED FILTERS -->
+  <main class="container" id="catalogo-section">
+
+    <div class="catalog-controls-card">
+      <!-- Gender / Department Switcher -->
+      <div class="gender-segmented-bar" id="gender-segmented-bar">
+        <button type="button" class="gender-tab active" data-gender="all">
+          <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
+          <span>Toda la Colección</span>
+          <span class="gender-count-tag" id="count-all">16</span>
+        </button>
+        <button type="button" class="gender-tab" data-gender="hombre">
+          <i data-lucide="user" style="width: 14px; height: 14px;"></i>
+          <span>Hombre</span>
+          <span class="gender-count-tag" id="count-men">8</span>
+        </button>
+        <button type="button" class="gender-tab" data-gender="mujer">
+          <i data-lucide="heart" style="width: 14px; height: 14px;"></i>
+          <span>Mujer</span>
+          <span class="gender-count-tag" id="count-women">6</span>
+        </button>
+        <button type="button" class="gender-tab" data-gender="accesorios">
+          <i data-lucide="backpack" style="width: 14px; height: 14px;"></i>
+          <span>Accesorios</span>
+          <span class="gender-count-tag" id="count-acc">2</span>
+        </button>
+      </div>
+
+      <!-- Top Row: Search + Sort + Size Filter -->
+      <div class="controls-top-row">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="search-input" placeholder="Buscar prenda, categoría o género (ej: remera mujer, cargo, hoodie)...">
+        </div>
+
+        <div class="filters-select-group">
+          <div class="select-wrapper">
+            <label for="filter-size-select">Talle disponible:</label>
+            <select id="filter-size-select">
+              <option value="all">Todos los talles</option>
+              <option value="S">Talle S (con stock)</option>
+              <option value="M">Talle M (con stock)</option>
+              <option value="L">Talle L (con stock)</option>
+              <option value="XL">Talle XL (con stock)</option>
+              <option value="ÚNICO">Talle Único</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <label for="sort-select">Ordenar por:</label>
+            <select id="sort-select">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor a Mayor Precio</option>
+              <option value="price-desc">Mayor a Menor Precio</option>
+              <option value="sale">Solo Ofertas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Category Pills + Results Count -->
+      <div class="controls-bottom-row">
+        <div class="category-pills" id="category-pills">
+          <!-- Rendered dynamically by JS -->
+        </div>
+        <div class="results-meta">
+          <span id="results-count-label">Mostrando 16 prendas</span>
+          <button type="button" id="btn-reset-filters" class="btn-reset-link" style="display: none;">Limpiar filtros</button>
+          <div class="grid-view-switcher" role="group" aria-label="Cambiar vista de grilla">
+            <button type="button" class="view-mode-btn active" data-cols="3" title="Vista Editorial (3 columnas)">
+              <i data-lucide="layout-grid" style="width: 14px; height: 14px;"></i>
+              <span>3x Editorial</span>
+            </button>
+            <button type="button" class="view-mode-btn" data-cols="4" title="Vista Compacta (4 columnas)">
+              <i data-lucide="grid" style="width: 14px; height: 14px;"></i>
+              <span>4x Compacta</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-grid cols-3" id="products-grid">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       SHOP THE LOOK — EDITORIAL LOOKBOOK INTERACTIVO (HOTSPOTS & 15% OFF OUTFIT)
+       ========================================================================= -->
+  <section class="lookbook-section" id="lookbook-section">
+    <div class="container">
+      <div class="lookbook-header">
+        <div>
+          <span class="eyebrow-tag">SHOP THE LOOK — OUTFITS COMPLETOS</span>
+          <h2 class="lookbook-title">OUTFITS COMPLETOS CURADOS.</h2>
+          <p class="lookbook-subtitle">
+            Interactuá con los puntos luminosos sobre cada prenda de la sesión de estudio para inspeccionar sus detalles o llevate el look completo con un <strong>15% OFF directo (Cupón LOOK15)</strong>.
+          </p>
+        </div>
+        <div class="lookbook-badge-box">
+          <i data-lucide="tag"></i>
+          <span>15% OFF LLEVANDO EL OUTFIT COMPLETO</span>
+        </div>
+      </div>
+
+      <div class="lookbook-grid" id="lookbook-grid">
+        <!-- Rendered dynamically by JS from LOOKBOOK_OUTFITS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING BOTTOM CART BAR -->
+  <div class="floating-bag-bar" id="floating-bag-bar" style="display: none;">
+    <div class="bag-bar-left">
+      <div class="bag-count-pill" id="bag-bar-count">0</div>
+      <div>
+        <span style="display: block; font-weight: 800; font-size: 0.95rem;">Ver Bolsa de Compra</span>
+        <span id="bag-bar-shipping-hint" style="display: block; font-size: 0.75rem; color: var(--accent-neptune);">Envío gratis superando $95.000</span>
+      </div>
+    </div>
+    <div class="bag-bar-right">
+      <span id="bag-bar-total">$0</span>
+      <i data-lucide="chevron-right"></i>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DEDICATED PRODUCT DETAIL PAGE / SECTION (PDP) - STYLE 4VX / STREETWEAR ARCHIVE
+       ========================================================================= -->
+  <section class="product-page-section" id="product-page-section" style="display: none;">
+    <div class="container pdp-container">
+
+      <!-- Breadcrumbs & Quick Back Navigation -->
+      <div class="pdp-top-bar">
+        <nav class="pdp-breadcrumbs" aria-label="Ruta de navegación">
+          <a href="#/" class="pdp-crumb-link" id="pdp-crumb-home">Inicio</a>
+          <span class="pdp-crumb-sep">/</span>
+          <a href="#/" class="pdp-crumb-link" id="pdp-crumb-cat">Colección</a>
+          <span class="pdp-crumb-sep">/</span>
+          <span class="pdp-crumb-current" id="pdp-crumb-title">Cargando prenda...</span>
+        </nav>
+        <button type="button" class="btn-back-catalog" id="btn-back-to-catalog">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver a la colección</span>
+        </button>
+      </div>
+
+      <!-- Main PDP Layout: Gallery on Left + Sticky Purchase Column on Right -->
+      <div class="pdp-main-grid">
+
+        <!-- LEFT: VISUAL GALLERY -->
+        <div class="pdp-gallery-col">
+          <!-- Vertical Thumbnails Strip -->
+          <div class="pdp-thumb-strip" id="pdp-thumb-strip">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <!-- Main Interactive Large Photo -->
+          <div class="pdp-main-stage">
+            <div class="pdp-main-img-box">
+              <img id="pdp-main-img" src="" alt="Prenda NEPTUNE" class="pdp-main-img">
+              <span class="pdp-badge-pill" id="pdp-badge-pill" style="display: none;">OFERTA</span>
+              <button type="button" class="pdp-wishlist-btn" id="pdp-wishlist-btn" title="Guardar en favoritos">
+                <i data-lucide="heart"></i>
+              </button>
+            </div>
+            <div class="pdp-gallery-hint">
+              <i data-lucide="rotate-ccw" style="width: 13px; height: 13px;"></i>
+              <span>Seleccioná cualquier color para ver la prenda en alta resolución</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT DETAILS & PURCHASE (STICKY) -->
+        <div class="pdp-info-col">
+          <div class="pdp-header-box">
+            <div class="pdp-meta-row">
+              <span class="pdp-category-pill" id="pdp-category-label">REMERAS BOXY</span>
+              <span class="pdp-sku-text" id="pdp-sku">SKU: NEP-0401</span>
+            </div>
+            <h1 class="pdp-title" id="pdp-title">Cargando Prenda...</h1>
+          </div>
+
+          <!-- Pricing & Promotions Box -->
+          <div class="pdp-pricing-box">
+            <div class="pdp-price-row">
+              <span class="pdp-price-old" id="pdp-price-old" style="display: none;">$0</span>
+              <span class="pdp-price-current" id="pdp-price-current">$0</span>
+            </div>
+            <div class="pdp-installments-row" id="pdp-installments-row">
+              <i data-lucide="credit-card" style="width: 15px; height: 15px;"></i>
+              <span>6 cuotas sin interés de <strong id="pdp-installment-val">$0</strong></span>
+            </div>
+            <div class="pdp-transfer-card">
+              <div class="transfer-card-header">
+                <span class="transfer-pill">15% OFF EXTRA</span>
+                <span class="transfer-title">Transferencia bancaria o efectivo</span>
+              </div>
+              <div class="transfer-price-val" id="pdp-transfer-price">$0</div>
+              <span class="transfer-subtext">Descuento aplicado automáticamente en el checkout</span>
+            </div>
+          </div>
+
+          <!-- Color Variant Selector -->
+          <div class="pdp-section-block">
+            <div class="pdp-section-label">
+              <span>COLOR:</span>
+              <strong id="pdp-color-name">-</strong>
+            </div>
+            <div class="pdp-colors-row" id="pdp-colors-row">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Size Selector & Stock State -->
+          <div class="pdp-section-block">
+            <div class="pdp-section-label pdp-label-split">
+              <div>
+                <span>TALLE:</span>
+                <strong id="pdp-size-name">-</strong>
+              </div>
+              <button type="button" class="pdp-size-guide-link" id="pdp-btn-size-guide">
+                <i data-lucide="ruler" style="width: 14px; height: 14px;"></i>
+                <span>Guía de talles</span>
+              </button>
+            </div>
+            <div class="pdp-sizes-row" id="pdp-sizes-row">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="pdp-stock-status" id="pdp-stock-status">
+              <!-- Live stock feedback -->
+            </div>
+          </div>
+
+          <!-- Quantity Stepper & Add to Cart CTA -->
+          <div class="pdp-purchase-row">
+            <div class="pdp-qty-stepper">
+              <button type="button" class="pdp-qty-btn" id="pdp-qty-minus" aria-label="Disminuir cantidad">-</button>
+              <span class="pdp-qty-display" id="pdp-qty-display">1</span>
+              <button type="button" class="pdp-qty-btn" id="pdp-qty-plus" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <button type="button" class="btn-pdp-add" id="pdp-btn-add">
+              <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
+              <span id="pdp-btn-add-text">AGREGAR AL CARRITO</span>
+              <span class="btn-add-sep">•</span>
+              <span id="pdp-btn-add-price">$0</span>
+            </button>
+          </div>
+
+          <!-- Trust Badges Row -->
+          <div class="pdp-trust-banner">
+            <div class="trust-item">
+              <i data-lucide="truck" style="width: 15px; height: 15px; color: var(--accent-neptune);"></i>
+              <span>Envío gratis superando $95.000</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="rotate-ccw" style="width: 15px; height: 15px; color: var(--accent-neptune);"></i>
+              <span>Cambios sin cargo por 30 días</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="shield-check" style="width: 15px; height: 15px; color: var(--accent-neptune);"></i>
+              <span>Garantía de confección oficial</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FULL-WIDTH BALANCED 2-COLUMN SECTION: SPECS & SHIPPING/PAYMENTS -->
+      <div class="pdp-details-grid">
+        <!-- Col 1: Especificaciones de confección y descripción -->
+        <div class="pdp-details-card">
+          <div class="details-card-header">
+            <div class="details-header-row">
+              <i data-lucide="package-check" style="width: 18px; height: 18px; color: var(--accent-neptune);"></i>
+              <h3>ESPECIFICACIONES DE CONFECCIÓN</h3>
+            </div>
+          </div>
+          <div class="details-card-body">
+            <ul class="pdp-specs-bullets" id="pdp-specs-bullets">
+              <!-- Rendered by JS -->
+            </ul>
+            <div class="pdp-desc-box">
+              <h4 class="specs-mini-heading">DETALLES Y FIT</h4>
+              <p id="pdp-desc-paragraph" class="pdp-desc-paragraph"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Medios de pago y calculadora de envío por CP -->
+        <div class="pdp-details-card">
+          <div class="details-card-header">
+            <div class="details-header-row">
+              <i data-lucide="credit-card" style="width: 18px; height: 18px; color: var(--accent-neptune);"></i>
+              <h3>MEDIOS DE PAGO Y ENVÍO</h3>
+            </div>
+          </div>
+          <div class="details-card-body">
+            <div class="pdp-payment-summary-box">
+              <div class="payment-tier-row">
+                <i data-lucide="credit-card" style="width: 17px; height: 17px; color: var(--accent-neptune);"></i>
+                <div>
+                  <strong>3 y 6 Cuotas Sin Interés</strong>
+                  <span>Con todas las tarjetas Visa, Mastercard, Cabal y Amex bancarias.</span>
+                </div>
+              </div>
+              <div class="payment-tier-row highlight">
+                <i data-lucide="percent" style="width: 17px; height: 17px; color: #34D399;"></i>
+                <div>
+                  <strong>15% OFF Extra por Transferencia o Efectivo</strong>
+                  <span>Abonando por transferencia bancaria directa (Alias / CBU) o Mercado Pago.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdp-cp-box">
+              <div class="pdp-cp-header">
+                <i data-lucide="truck" style="width: 16px; height: 16px; color: var(--accent-neptune);"></i>
+                <label for="pdp-cp-input">Calcular costo y tiempos de envío a tu localidad:</label>
+              </div>
+              <div class="pdp-cp-input-row">
+                <input type="text" id="pdp-cp-input" placeholder="Tu código postal (ej: 2900)" maxlength="8">
+                <button type="button" class="btn-pdp-cp" id="pdp-btn-calc-cp">Calcular</button>
+              </div>
+              <span class="pdp-free-shipping-tag">Envío <strong>GRATIS</strong> a todo el país superando los $95.000</span>
+              <div id="pdp-cp-results" class="pdp-cp-results" style="display: none;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM: RELATED PRODUCTS CAROUSEL/GRID -->
+      <div class="pdp-related-container">
+        <div class="related-header">
+          <h2 class="related-title">TAMBIÉN TE PUEDE INTERESAR</h2>
+          <span class="related-sub">Prendas recomendadas para complementar tu outfit</span>
+        </div>
+        <div class="products-grid pdp-related-grid" id="pdp-related-grid">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DEDICATED FULL-PAGE CHECKOUT VIEW (#/checkout)
+       ========================================================================= -->
+  <section class="checkout-page-section" id="checkout-page-section" style="display: none;">
+    <div class="container">
+      <div class="checkout-topbar">
+        <button type="button" class="btn-back-catalog" id="btn-checkout-back">
+          <i data-lucide="arrow-left" style="width: 17px; height: 17px;"></i>
+          <span>Volver a la tienda</span>
+        </button>
+        <div class="checkout-steps-indicator" aria-label="Pasos del proceso de compra">
+          <span class="chk-step-pill active"><strong>1</strong> Contacto</span>
+          <span class="chk-step-sep"></span>
+          <span class="chk-step-pill active"><strong>2</strong> Envío</span>
+          <span class="chk-step-sep"></span>
+          <span class="chk-step-pill active"><strong>3</strong> Pago</span>
+        </div>
+      </div>
+
+      <div class="checkout-page-header">
+        <span class="eyebrow-tag">CHECKOUT SEGURO NEPTUNE™</span>
+        <h1 class="checkout-page-title">Finalizar Compra</h1>
+      </div>
+
+      <!-- Empty State if user opens /checkout with empty bag -->
+      <div id="checkout-empty-state" class="checkout-empty-state" style="display: none;">
+        <i data-lucide="shopping-bag" style="width: 34px; height: 34px; color: var(--accent-neptune);"></i>
+        <h3>Tu bolsa de compra está vacía</h3>
+        <p>Agregá las prendas que te gusten al carrito y volvé acá para elegir envío y medio de pago.</p>
+        <button type="button" class="btn-primary-neptune" id="btn-checkout-empty-back">
+          <span>Explorar Catálogo</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+
+      <!-- 2-Column Checkout Grid -->
+      <div id="checkout-main-grid" class="checkout-page-grid">
+
+        <!-- LEFT COLUMN: CONTACT, SHIPPING & PAYMENT STEPS -->
+        <div class="checkout-forms-col">
+
+          <!-- STEP 1: CONTACT INFORMATION -->
+          <div class="checkout-step-card">
+            <div class="checkout-step-head">
+              <span class="checkout-step-num">1</span>
+              <div>
+                <h3>Datos de Contacto</h3>
+                <p>Te enviaremos el comprobante y el seguimiento de tu orden.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="checkout-name">Nombre y Apellido *</label>
+              <input type="text" id="checkout-name" class="input-field" placeholder="Ej: Lucas Zambiazzo">
+            </div>
+
+            <div class="checkout-form-row-2">
+              <div class="form-group">
+                <label for="checkout-email">Correo Electrónico *</label>
+                <input type="email" id="checkout-email" class="input-field" placeholder="Ej: lucas@ejemplo.com">
+              </div>
+              <div class="form-group">
+                <label for="checkout-phone">WhatsApp de Contacto *</label>
+                <input type="tel" id="checkout-phone" class="input-field" placeholder="Ej: +54 9 336 431-2691">
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: SHIPPING & DELIVERY -->
+          <div class="checkout-step-card">
+            <div class="checkout-step-head">
+              <span class="checkout-step-num">2</span>
+              <div>
+                <h3>Entrega y Envío</h3>
+                <p>Ingresá tu código postal para cotizar Andreani, Correo Argentino o retiro en showroom.</p>
+              </div>
+            </div>
+
+            <div class="cp-calc-row" style="margin-bottom: 12px;">
+              <input type="text" id="cp-input" class="input-field" placeholder="Tu Código Postal (ej: 2900)" maxlength="8">
+              <button type="button" class="btn-dark-sm" id="btn-calc-shipping">Calcular Envío</button>
+            </div>
+
+            <div id="shipping-options-list" class="shipping-options-list">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="form-group" id="checkout-address-group" style="margin-top: 16px;">
+              <label for="checkout-address">Dirección de Entrega (Calle, Altura, Piso, Ciudad) *</label>
+              <input type="text" id="checkout-address" class="input-field" placeholder="Ej: Av. Savio 450, San Nicolás">
+            </div>
+          </div>
+
+          <!-- STEP 3: PAYMENT METHOD -->
+          <div class="checkout-step-card">
+            <div class="checkout-step-head">
+              <span class="checkout-step-num">3</span>
+              <div>
+                <h3>Medio de Pago</h3>
+                <p>3 y 6 cuotas sin interés con tarjeta, o 15% OFF abonando por transferencia o efectivo.</p>
+              </div>
+            </div>
+
+            <div class="payment-method-selector-grid">
+              <label class="pay-method-card active" data-method="tarjeta">
+                <input type="radio" name="payment-method-choice" value="tarjeta" checked>
+                <div class="pay-method-inner">
+                  <div class="pay-method-icon">
+                    <i data-lucide="credit-card"></i>
+                  </div>
+                  <div class="pay-method-text">
+                    <strong>Tarjeta de Crédito / Débito</strong>
+                    <span>3 y 6 Cuotas Sin Interés</span>
+                  </div>
+                  <span class="pay-badge-cuotas">SIN INTERÉS</span>
+                </div>
+              </label>
+
+              <label class="pay-method-card" data-method="mercadopago">
+                <input type="radio" name="payment-method-choice" value="mercadopago">
+                <div class="pay-method-inner">
+                  <div class="pay-method-icon">
+                    <i data-lucide="wallet"></i>
+                  </div>
+                  <div class="pay-method-text">
+                    <strong>Mercado Pago Checkout</strong>
+                    <span>Saldo, Débito o Puntos de Pago</span>
+                  </div>
+                  <span class="pay-badge-official">OFICIAL</span>
+                </div>
+              </label>
+
+              <label class="pay-method-card" data-method="transferencia">
+                <input type="radio" name="payment-method-choice" value="transferencia">
+                <div class="pay-method-inner">
+                  <div class="pay-method-icon">
+                    <i data-lucide="building-2"></i>
+                  </div>
+                  <div class="pay-method-text">
+                    <strong>Transferencia Bancaria</strong>
+                    <span>Alias inmediato con acreditación</span>
+                  </div>
+                  <span class="pay-badge-discount">15% OFF</span>
+                </div>
+              </label>
+
+              <label class="pay-method-card" data-method="efectivo">
+                <input type="radio" name="payment-method-choice" value="efectivo">
+                <div class="pay-method-inner">
+                  <div class="pay-method-icon">
+                    <i data-lucide="banknote"></i>
+                  </div>
+                  <div class="pay-method-text">
+                    <strong>Efectivo en Showroom</strong>
+                    <span>Abonás al retirar tu pedido</span>
+                  </div>
+                  <span class="pay-badge-discount">15% OFF</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Embedded Credit/Debit Card Form -->
+            <div id="card-payment-form" class="card-checkout-form-box">
+              <div class="card-form-title-row">
+                <i data-lucide="shield-check" style="width: 16px; height: 16px; color: #10B981;"></i>
+                <span>Pago Online Encriptado SSL 256-bit</span>
+              </div>
+
+              <div class="form-group">
+                <label for="card-number">Número de Tarjeta *</label>
+                <div class="card-input-with-icon">
+                  <input type="text" id="card-number" class="input-field" inputmode="numeric" placeholder="4509 •••• •••• 1234" maxlength="19" autocomplete="cc-number">
+                  <span class="card-detected-brand" id="card-brand-badge">Visa</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="card-holder">Nombre y Apellido del Titular *</label>
+                <input type="text" id="card-holder" class="input-field" placeholder="TAL COMO FIGURA EN LA TARJETA" autocomplete="cc-name">
+              </div>
+
+              <div class="checkout-form-row-2">
+                <div class="form-group">
+                  <label for="card-expiry">Vencimiento (MM/AA) *</label>
+                  <input type="text" id="card-expiry" class="input-field" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp">
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">Cód. Seguridad (CVV) *</label>
+                  <input type="password" id="card-cvv" class="input-field" inputmode="numeric" placeholder="123" maxlength="4" autocomplete="cc-csc">
+                </div>
+              </div>
+
+              <div class="checkout-form-row-2">
+                <div class="form-group">
+                  <label for="card-dni">DNI del Titular *</label>
+                  <input type="text" id="card-dni" class="input-field" inputmode="numeric" placeholder="Ej: 38491029" maxlength="9">
+                </div>
+                <div class="form-group">
+                  <label for="card-installments">Plan de Cuotas *</label>
+                  <select id="card-installments" class="input-field">
+                    <option value="1">1 pago (Precio Lista)</option>
+                    <option value="3">3 cuotas sin interés</option>
+                    <option value="6" selected>6 cuotas sin interés (Recomendado)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="card-security-notice">
+                <i data-lucide="lock" style="width: 13px; height: 13px;"></i>
+                <span>Autorización en tiempo real vía pasarela bancaria.</span>
+              </div>
+            </div>
+
+            <!-- Alias Box for Transferencia -->
+            <div id="drawer-alias-box" class="alias-highlight-card" style="display: none;">
+              <span class="alias-card-title">15% OFF Aplicado • Alias Oficial NEPTUNE™:</span>
+              <div class="alias-copy-row">
+                <code id="alias-text-val">neptune.streetwear.mp</code>
+                <button type="button" id="btn-copy-alias-drawer" class="btn-copy-alias">
+                  <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                  <span id="btn-copy-alias-drawer-text">Copiar Alias</span>
+                </button>
+              </div>
+              <span class="alias-card-sub">Titular: Neptune Streetwear (Lucas Zambiazzo) • Se genera la orden y podés adjuntar comprobante.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN (STICKY): ORDER SUMMARY, COUPON & CONFIRMATION -->
+        <aside class="checkout-summary-col">
+          <div class="checkout-summary-box">
+            <div class="checkout-summary-head">
+              <div>
+                <h3>Resumen de Compra</h3>
+                <span id="checkout-items-count" class="checkout-items-count">0 prendas</span>
+              </div>
+              <button type="button" class="btn-edit-bag-link" id="btn-checkout-edit-bag">Editar bolsa</button>
+            </div>
+
+            <!-- Compact Read-Only Items List -->
+            <div id="checkout-summary-items" class="checkout-summary-items">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Promotional Coupon -->
+            <div class="checkout-coupon-block">
+              <label for="coupon-input" class="checkout-coupon-label">
+                <i data-lucide="tag" style="width: 14px; height: 14px; color: var(--accent-neptune);"></i>
+                <span>Cupón de descuento (ej: <code>NEPTUNE10</code>)</span>
+              </label>
+              <div class="cp-calc-row">
+                <input type="text" id="coupon-input" class="input-field" placeholder="Ingresá tu cupón">
+                <button type="button" class="btn-dark-sm" id="btn-apply-coupon">Aplicar</button>
+              </div>
+              <p id="coupon-feedback" style="font-size: 0.78rem; margin-top: 6px; display: none;"></p>
+            </div>
+
+            <!-- Order Summary Breakdown -->
+            <div class="order-summary-card" style="margin-bottom: 0;">
+              <div class="summary-line">
+                <span>Subtotal Prendas</span>
+                <span id="sum-subtotal">$0</span>
+              </div>
+              <div class="summary-line discount-line" id="sum-transfer-row">
+                <span>Descuento 15% OFF (Transferencia / Efectivo)</span>
+                <span id="sum-transfer-discount">-$0</span>
+              </div>
+              <div class="summary-line discount-line" id="sum-coupon-row" style="display: none;">
+                <span>Cupón NEPTUNE10 (10% OFF)</span>
+                <span id="sum-coupon-discount">-$0</span>
+              </div>
+              <div class="summary-line">
+                <span>Costo de Envío (<span id="sum-shipping-name">Correo</span>)</span>
+                <span id="sum-shipping-cost">$0</span>
+              </div>
+              <div class="summary-line total-line">
+                <span>TOTAL A PAGAR</span>
+                <span id="sum-total">$0</span>
+              </div>
+              <div class="summary-installment-note" id="sum-installment-note" style="display: none;">
+                Abonás en <strong>6 cuotas sin interés de $0</strong>
+              </div>
+            </div>
+
+            <div class="checkout-actions-stack">
+              <button type="button" class="btn-checkout-primary" id="btn-process-checkout">
+                <i data-lucide="lock" style="width: 17px; height: 17px;" id="checkout-btn-icon"></i>
+                <span id="checkout-btn-label">Pagar con Tarjeta</span>
+              </button>
+              <button type="button" class="btn-checkout-wa-alt" id="btn-confirm-order-wa" style="display: none;">
+                <i data-lucide="message-circle" style="width: 17px; height: 17px;"></i>
+                <span>Enviar Pedido por WhatsApp</span>
+              </button>
+              <p class="checkout-trust-caption">
+                <i data-lucide="shield-check" style="width: 13px; height: 13px;"></i>
+                <span>Cambios gratis por 30 días • Comprobante digital inmediato</span>
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       INTERACTIVE SIZE RECOMMENDER MODAL ("¿CUÁL ES MI TALLE?")
+       ========================================================================= -->
+  <div class="modal-overlay" id="size-calculator-modal">
+    <div class="size-modal-card">
+      <div class="size-modal-header">
+        <div>
+          <span class="eyebrow-tag">GUÍA DE TALLES NEPTUNE™</span>
+          <h3 style="font-size: 1.3rem; font-family: var(--font-heading); margin-top: 4px;">Calculadora de Talle y Calce</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-size-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="size-modal-body">
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+          Ingresá tu altura, peso y preferencia de calce para encontrar tu talle ideal en la moldería de Neptune.
+        </p>
+
+        <div class="calc-sliders-box">
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calc-height">Tu Altura (cm)</label>
+              <strong id="calc-height-val" style="color: var(--accent-neptune);">176 cm</strong>
+            </div>
+            <input type="range" id="calc-height" min="150" max="205" value="176" class="range-slider">
+          </div>
+
+          <div class="calc-input-group">
+            <div class="calc-label-row">
+              <label for="calc-weight">Tu Peso (kg)</label>
+              <strong id="calc-weight-val" style="color: var(--accent-neptune);">74 kg</strong>
+            </div>
+            <input type="range" id="calc-weight" min="45" max="125" value="74" class="range-slider">
+          </div>
+
+          <div class="calc-input-group">
+            <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">¿Cómo preferís el calce?</label>
+            <div class="fit-pref-pills">
+              <button type="button" class="fit-pill" data-fit="slim">Al Cuerpo</button>
+              <button type="button" class="fit-pill active" data-fit="regular">Boxy Fit</button>
+              <button type="button" class="fit-pill" data-fit="oversize">Oversize</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation Result Box -->
+        <div class="calc-result-banner">
+          <div class="result-badge-circle" id="calc-recommended-size">L</div>
+          <div class="result-copy">
+            <span style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neptune); font-weight: 800;">Talle Sugerido</span>
+            <h4 id="calc-result-title" style="font-size: 1.05rem; margin: 2px 0;">Talle L — Calce Boxy</h4>
+            <p id="calc-result-desc" style="font-size: 0.8rem; color: var(--text-muted);">Ideal para 176 cm y 74 kg con caída de hombros relajada.</p>
+          </div>
+          <button type="button" class="btn-apply-size" id="btn-apply-recommended-size">
+            Usar Talle <span id="btn-apply-size-letter">L</span>
+          </button>
+        </div>
+
+        <!-- Reference Table in CM -->
+        <div class="size-table-wrapper">
+          <div class="size-table-header-row">
+            <h5 style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0;">Tabla de Medidas (cm)</h5>
+            <div class="size-guide-tabs" id="size-guide-tabs">
+              <button type="button" class="sg-tab-btn active" data-sg-tab="tops">Remeras &amp; Hoodies</button>
+              <button type="button" class="sg-tab-btn" data-sg-tab="bottoms">Pantalones &amp; Jeans</button>
+              <button type="button" class="sg-tab-btn" data-sg-tab="women">Línea Mujer</button>
+            </div>
+          </div>
+
+          <table class="size-chart-table" id="size-guide-table">
+            <thead>
+              <tr>
+                <th>Talle</th>
+                <th>Ancho (Axila a Axila)</th>
+                <th>Largo Total</th>
+                <th>Altura Ref.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row-size="S">
+                <td><strong>S</strong></td>
+                <td>56 cm</td>
+                <td>70 cm</td>
+                <td>160–171 cm</td>
+              </tr>
+              <tr data-row-size="M">
+                <td><strong>M</strong></td>
+                <td>59 cm</td>
+                <td>72 cm</td>
+                <td>170–178 cm</td>
+              </tr>
+              <tr data-row-size="L" class="highlight-row">
+                <td><strong>L</strong></td>
+                <td>62 cm</td>
+                <td>75 cm</td>
+                <td>176–185 cm</td>
+              </tr>
+              <tr data-row-size="XL">
+                <td><strong>XL</strong></td>
+                <td>65 cm</td>
+                <td>78 cm</td>
+                <td>183–198 cm</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="size-measure-tip">
+            Tip: Apoyá una prenda tuya en plano sobre una mesa y medí el ancho de axila a axila (o la cintura sin estirar).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MOBILE NAVIGATION DRAWER & ACCORDIONS
+       ========================================================================= -->
+  <div class="side-drawer" id="mobile-nav-drawer">
+    <div class="drawer-header">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="planet-icon-ring" style="width: 20px; height: 20px;"></span>
+        <h3 style="font-size: 1.05rem; font-family: var(--font-heading); letter-spacing: 0.05em;">NEPTUNE ARCHIVE</h3>
+      </div>
+      <button type="button" class="drawer-close-btn" id="close-mobile-nav-drawer" aria-label="Cerrar Menú">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body mobile-nav-body">
+      <!-- Accordion item: Colección -->
+      <div class="mobile-nav-accordion" data-mobile-acc="collection">
+        <button type="button" class="mobile-acc-header">
+          <span>Colección</span>
+          <i data-lucide="chevron-down" class="mobile-acc-chevron"></i>
+        </button>
+        <div class="mobile-acc-body">
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="all" data-cat="all">Toda la Colección (16)</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="all" data-cat="remeras">Remeras & Tops</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="all" data-cat="hoodies">Hoodies & Buzos</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="all" data-cat="pantalones">Pantalones & Denim</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="all" data-cat="camperas">Camperas & Abrigos</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="accesorios" data-cat="accesorios">Accesorios & Caps</a>
+        </div>
+      </div>
+
+      <!-- Accordion item: Hombre -->
+      <div class="mobile-nav-accordion" data-mobile-acc="men">
+        <button type="button" class="mobile-acc-header">
+          <span>Hombre</span>
+          <i data-lucide="chevron-down" class="mobile-acc-chevron"></i>
+        </button>
+        <div class="mobile-acc-body">
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="hombre" data-cat="all">Ver Todo Hombre (8)</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="hombre" data-cat="remeras">Remeras Boxy (280-300 GSM)</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="hombre" data-cat="hoodies">Hoodies 450 GSM & Crewnecks</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="hombre" data-cat="pantalones">Jeans Baggy & Cargos</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="hombre" data-cat="camperas">Camperas Puffer & Varsity</a>
+        </div>
+      </div>
+
+      <!-- Accordion item: Mujer -->
+      <div class="mobile-nav-accordion" data-mobile-acc="women">
+        <button type="button" class="mobile-acc-header">
+          <span>Mujer</span>
+          <i data-lucide="chevron-down" class="mobile-acc-chevron"></i>
+        </button>
+        <div class="mobile-acc-body">
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="mujer" data-cat="all">Ver Todo Mujer (6)</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="mujer" data-cat="remeras">Tops Fitted & Baby Tees</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="mujer" data-cat="hoodies">Hoodies Crop 420 GSM</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="mujer" data-cat="pantalones">Parachute & Wide Leg</a>
+          <a href="#catalogo-section" class="mobile-acc-link" data-gender="mujer" data-cat="camperas">Camperas Bomber Crop</a>
+        </div>
+      </div>
+
+      <!-- Direct Quick Links -->
+      <div class="mobile-nav-direct-links">
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-lookbook">
+          <i data-lucide="layers" style="color: var(--accent-neptune);"></i>
+          <span>Shop The Look (15% OFF Combo)</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-track-order">
+          <i data-lucide="truck"></i>
+          <span>Rastrear mi Pedido</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-auth">
+          <i data-lucide="user"></i>
+          <span>Mi Cuenta / Iniciar Sesión</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-vip">
+          <i data-lucide="gift" style="color: var(--accent-neptune);"></i>
+          <span>Club Neptune VIP (10% OFF)</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-size-guide">
+          <i data-lucide="ruler"></i>
+          <span>Guía de Talles Interactiva</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-admin" style="display: none;">
+          <i data-lucide="shield-check" style="color: var(--accent-neptune);"></i>
+          <span>Panel de Dueño (Admin ↗)</span>
+        </button>
+        <button type="button" class="mobile-direct-link-btn" id="mobile-btn-wishlist">
+          <i data-lucide="heart"></i>
+          <span>Mis Favoritos</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       WISHLIST / FAVORITOS DRAWER
+       ========================================================================= -->
+  <div class="side-drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="heart" style="color: var(--accent-crimson);"></i>
+        <h3 style="font-size: 1.15rem; font-family: var(--font-heading);">Mis Favoritos</h3>
+      </div>
+      <button type="button" class="drawer-close-btn" id="close-wishlist-drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CLEAN SHOPPING BAG MINI-CART DRAWER
+       ========================================================================= -->
+  <div class="side-drawer cart-drawer-mini" id="cart-drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 style="font-size: 1.12rem; font-family: var(--font-heading); margin: 0;">Bolsa de Compra</h3>
+        <span id="mini-cart-count-label" class="mini-cart-count-label">0 prendas</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="close-cart-drawer" aria-label="Cerrar bolsa">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Dynamic Progress Bar -->
+    <div class="free-shipping-banner" id="free-shipping-banner">
+      <div class="shipping-progress-text" id="shipping-progress-text">
+        Agregá <strong>$95.000</strong> más para tener <strong>ENVÍO GRATIS</strong>
+      </div>
+      <div class="shipping-progress-track">
+        <div class="shipping-progress-fill" id="shipping-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Cart Items -->
+      <div id="cart-items-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <div class="drawer-sticky-footer mini-cart-footer" id="mini-cart-footer">
+      <div class="mini-cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="mini-cart-subtotal">$0</strong>
+      </div>
+      <p class="mini-cart-transfer-hint" id="mini-cart-transfer-hint">
+        El envío y los descuentos se calculan en el paso siguiente.
+      </p>
+      <button type="button" class="btn-checkout-primary" id="btn-go-checkout">
+        <span>Iniciar Compra</span>
+        <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
+      </button>
+      <button type="button" class="btn-continue-shopping-ghost" id="btn-continue-shopping-footer">
+        Seguir comprando
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BANKING & MERCADO PAGO PROCESSING MODAL OVERLAY
+       ========================================================================= -->
+  <div class="modal-overlay" id="payment-processing-modal" style="display: none; z-index: 99999;">
+    <div class="processing-modal-card">
+      <div class="processing-spinner-box">
+        <div class="processing-spinner-ring"></div>
+        <i data-lucide="shield-check" class="processing-center-icon"></i>
+      </div>
+      <h3 id="processing-title" class="processing-modal-title">Procesando Pago Seguro...</h3>
+      <p id="processing-status-text" class="processing-modal-desc">Conectando con la pasarela bancaria y el backend Node.js...</p>
+      <div class="processing-bar-wrapper">
+        <div class="processing-bar-fill" id="processing-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE ADMIN PANEL MODAL ("MODO DUEÑO — STOCK & PRECIOS EN VIVO")
+       ========================================================================= -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="eyebrow-tag">PANEL DE CONTROL NEPTUNE™</span>
+          <h3 style="font-size: 1.35rem; font-family: var(--font-heading); margin-top: 4px;">Gestión de Inventario, Talles y Precios</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-admin-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body">
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-nav-tabs">
+          <button type="button" class="admin-tab-btn active" id="admin-tab-stock">
+            <i data-lucide="boxes" style="width: 15px; height: 15px;"></i>
+            <span>Inventario & Precios</span>
+          </button>
+          <button type="button" class="admin-tab-btn" id="admin-tab-orders">
+            <i data-lucide="shopping-cart" style="width: 15px; height: 15px;"></i>
+            <span>Pedidos Recibidos (Node.js API)</span>
+            <span class="admin-tab-badge" id="admin-orders-count-badge">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: STOCK & PRICING -->
+        <div id="admin-view-stock">
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+            Modificá el stock de cualquier talle (ponelo en <code>0</code> para agotarlo o en <code>1</code> para activar la alerta de escasez) o actualizá los precios. Sincronizado en tiempo real con el backend Node.js.
+          </p>
+
+          <!-- Admin KPI Cards -->
+          <div class="admin-kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Unidades Totales en Stock</span>
+              <strong class="kpi-val" id="admin-kpi-units">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Valorización de Inventario</span>
+              <strong class="kpi-val" id="admin-kpi-value" style="color: var(--accent-neptune);">$0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Talles Agotados / Críticos</span>
+              <strong class="kpi-val" id="admin-kpi-low" style="color: var(--accent-crimson);">0</strong>
+            </div>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-stock-table">
+              <thead>
+                <tr>
+                  <th>Prenda</th>
+                  <th>Precio Lista ($)</th>
+                  <th>Stock por Talle (Editable)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stock-tbody">
+                <!-- Rendered dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE ORDERS VIEW (NODE.JS DATABASE) -->
+        <div id="admin-view-orders" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
+              Órdenes registradas en tiempo real en la base de datos <code>server/data/orders.json</code>.
+            </p>
+            <button type="button" class="btn-dark-sm" id="btn-refresh-admin-orders">
+              <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+              <span>Refrescar</span>
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-stock-table">
+              <thead>
+                <tr>
+                  <th>Orden</th>
+                  <th>Fecha</th>
+                  <th>Cliente</th>
+                  <th>Medio de Pago</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody">
+                <!-- Rendered dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-modal-footer">
+        <button type="button" class="btn-outline-cosmos" id="btn-reset-stock">
+          <i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i>
+          <span>Restaurar Stock Original</span>
+        </button>
+        <button type="button" class="btn-primary-neptune" id="btn-save-admin">
+          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+          <span>Guardar Cambios</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ORDER CONFIRMED SUCCESS MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="order-success-modal">
+    <div class="success-modal-card">
+      <div class="success-icon-circle">
+        <i data-lucide="check" style="width: 32px; height: 32px;"></i>
+      </div>
+      <span class="eyebrow-tag">PEDIDO REGISTRADO • STOCK RESERVADO</span>
+      <h3 style="font-size: 1.45rem; font-family: var(--font-heading); margin: 8px 0;">¡Pedido <span id="success-order-id" style="color: var(--accent-neptune);">#NEP-4821</span> Confirmado!</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        El stock de tus prendas ya fue descontado del inventario. Te redirigimos a WhatsApp para coordinar la entrega.
+      </p>
+
+      <div class="success-details-box">
+        <div class="s-row">
+          <span>Cliente:</span>
+          <strong id="success-client-name">-</strong>
+        </div>
+        <div class="s-row">
+          <span>Entrega / Envío:</span>
+          <strong id="success-shipping-info">-</strong>
+        </div>
+        <div class="s-row">
+          <span>Forma de Pago:</span>
+          <strong id="success-payment-info">-</strong>
+        </div>
+        <div class="s-row total">
+          <span>Total Final:</span>
+          <strong id="success-total-val" style="color: var(--accent-neptune);">$0</strong>
+        </div>
+      </div>
+
+      <!-- Alias Card inside Success Modal -->
+      <div id="modal-alias-box" class="alias-highlight-card" style="margin-bottom: 16px;">
+        <span class="alias-card-title">Datos para Transferencia (15% OFF incluido):</span>
+        <div class="alias-copy-row">
+          <code>neptune.streetwear.mp</code>
+          <button type="button" id="btn-copy-alias-modal" class="btn-copy-alias">
+            <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+            <span id="btn-copy-alias-modal-text">Copiar Alias</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#" id="success-wa-link" target="_blank" class="btn-checkout-wa" style="text-decoration: none;">
+          <span>Enviar Pedido por WhatsApp</span>
+          <i data-lucide="external-link" style="width: 17px; height: 17px;"></i>
+        </a>
+        <button type="button" class="btn-outline-cosmos" id="btn-close-success-modal" style="width: 100%; justify-content: center;">
+          Volver a la Tienda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       LIVE ORDER TRACKER MODAL ("RASTREADOR DE PEDIDOS CON TIMELINE")
+       ========================================================================= -->
+  <div class="modal-overlay" id="order-tracker-modal">
+    <div class="tracker-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="eyebrow-tag">SISTEMA LOGÍSTICO EN TIEMPO REAL</span>
+          <h3 style="font-size: 1.35rem; font-family: var(--font-heading); margin-top: 4px;">Seguimiento de Pedido NEPTUNE™</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-tracker-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="tracker-modal-body">
+        <div class="tracker-search-box">
+          <div class="tracker-input-row">
+            <input type="text" id="tracker-order-input" class="input-field" placeholder="Ingresá tu código de orden (ej: NEP-261104-1049)">
+            <button type="button" class="btn-primary-neptune" id="btn-search-order-track">
+              <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+              <span>Rastrear</span>
+            </button>
+          </div>
+          <div class="tracker-demo-pills">
+            <span>Probar pedidos reales cargados:</span>
+            <button type="button" class="tracker-demo-pill" data-demo-order="NEP-261104-1049">#NEP-261104-1049 (En Camino)</button>
+            <button type="button" class="tracker-demo-pill" data-demo-order="NEP-261109-3910">#NEP-261109-3910 (En Depósito)</button>
+          </div>
+        </div>
+
+        <div id="tracker-error-msg" class="tracker-error-box" style="display: none;">
+          <i data-lucide="alert-circle" style="width: 18px; height: 18px;"></i>
+          <span>No encontramos una orden con ese código. Verificá el número o probá los botones de ejemplo arriba.</span>
+        </div>
+
+        <div id="tracker-result-container" class="tracker-result-container" style="display: none;">
+          <!-- Order Status Banner -->
+          <div class="tracker-top-summary">
+            <div>
+              <span class="tracker-order-badge" id="trk-order-code">#NEP-261104-1049</span>
+              <h4 id="trk-status-headline" style="font-size: 1.15rem; margin-top: 4px;">Tu paquete está en camino a destino</h4>
+              <p id="trk-date-meta" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Compra realizada el 04/11/2026</p>
+            </div>
+            <div class="tracker-carrier-box">
+              <span class="carrier-label" id="trk-carrier-name">Andreani Domicilio Express</span>
+              <div class="carrier-code-row">
+                <code id="trk-carrier-code">AND-8849201-AR</code>
+                <button type="button" class="btn-copy-trk" id="btn-copy-trk-code" title="Copiar código de seguimiento">
+                  <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+                </button>
+              </div>
+              <a href="https://www.andreani.com/#!/informacionEnvio/AND-8849201-AR" target="_blank" rel="noopener noreferrer" id="trk-carrier-external-link" class="trk-external-link">
+                <span id="trk-external-label">Seguir en Andreani</span>
+                <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 4-Step Visual Stepper Timeline -->
+          <div class="tracker-timeline-steps" id="trk-timeline-steps">
+            <div class="trk-step completed" data-step="1">
+              <div class="trk-step-dot"><i data-lucide="check-circle-2"></i></div>
+              <div class="trk-step-info">
+                <strong>1. Pago Acreditado</strong>
+                <span>Orden verificada y stock reservado</span>
+              </div>
+            </div>
+            <div class="trk-step completed" data-step="2">
+              <div class="trk-step-dot"><i data-lucide="package"></i></div>
+              <div class="trk-step-info">
+                <strong>2. Preparación en Depósito</strong>
+                <span>Control de calidad y empaque sellado</span>
+              </div>
+            </div>
+            <div class="trk-step active" data-step="3">
+              <div class="trk-step-dot"><i data-lucide="truck"></i></div>
+              <div class="trk-step-info">
+                <strong>3. Despachado en Correo</strong>
+                <span>En tránsito por red logística nacional</span>
+              </div>
+            </div>
+            <div class="trk-step" data-step="4">
+              <div class="trk-step-dot"><i data-lucide="home"></i></div>
+              <div class="trk-step-info">
+                <strong>4. Entrega en Domicilio</strong>
+                <span id="trk-dest-address">Av. Savio 450, San Nicolás</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Contents & Customer Details -->
+          <div class="tracker-details-grid">
+            <div class="tracker-items-box">
+              <h5>Prendas en el Paquete</h5>
+              <div id="trk-items-list" class="trk-items-list">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            <div class="tracker-recipient-box">
+              <h5>Datos de Entrega y Pago</h5>
+              <div class="trk-meta-row"><span>Destinatario:</span><strong id="trk-cust-name">-</strong></div>
+              <div class="trk-meta-row"><span>Dirección:</span><strong id="trk-cust-addr">-</strong></div>
+              <div class="trk-meta-row"><span>Medio de Pago:</span><strong id="trk-pay-method">-</strong></div>
+              <div class="trk-meta-row total"><span>Total Abonado:</span><strong id="trk-total-paid" style="color: var(--accent-neptune);">$0</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       USER ACCOUNT, LOGIN & REGISTRATION MODAL ("MI CUENTA NEPTUNE™")
+       ========================================================================= -->
+  <div class="modal-overlay" id="user-auth-modal">
+    <div class="auth-modal-card">
+      <div class="admin-modal-header">
+        <div>
+          <span class="eyebrow-tag" id="auth-modal-eyebrow">MEMBRESÍA OFICIAL NEPTUNE™</span>
+          <h3 id="auth-modal-title" style="font-size: 1.35rem; font-family: var(--font-heading); margin-top: 4px;">Iniciar Sesión o Crear Cuenta</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-auth-modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="auth-modal-body">
+        <!-- VIEW 1: GUEST (LOGIN / REGISTER) -->
+        <div id="auth-guest-view">
+          <!-- Instant Portfolio Demo Login Banner -->
+          <div class="auth-demo-banner" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div>
+              <strong>Acceso Rápido Demo (Probá Ambos Roles)</strong>
+              <span>Probá cómo se ve la cuenta de un comprador común vs. la cuenta del Dueño con acceso al Panel Admin:</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button type="button" class="btn-outline-cosmos" id="btn-instant-customer-login" style="padding: 8px 10px; font-size: 0.76rem; justify-content: center;">
+                <i data-lucide="user" style="width: 14px; height: 14px;"></i>
+                <span>Entrar como Cliente</span>
+              </button>
+              <button type="button" class="btn-dark-sm" id="btn-instant-demo-login" style="padding: 8px 10px; font-size: 0.76rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+                <span>Entrar como Dueño (Admin)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-tabs-bar">
+            <button type="button" class="auth-tab-btn active" id="tab-btn-login">Iniciar Sesión</button>
+            <button type="button" class="auth-tab-btn" id="tab-btn-register">Crear Cuenta (+10% OFF)</button>
+          </div>
+
+          <p id="auth-feedback-msg" class="auth-feedback-msg" style="display: none;"></p>
+
+          <!-- Login Form -->
+          <form id="form-user-login" class="auth-form">
+            <div class="form-group">
+              <label for="login-email">Correo Electrónico *</label>
+              <input type="email" id="login-email" class="input-field" placeholder="lucas@neptune.com" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Contraseña *</label>
+              <input type="password" id="login-password" class="input-field" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary-neptune" style="width: 100%; justify-content: center; margin-top: 8px;">
+              <i data-lucide="log-in" style="width: 16px; height: 16px;"></i>
+              <span>Ingresar a Mi Cuenta</span>
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="form-user-register" class="auth-form" style="display: none;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="reg-name">Nombre y Apellido *</label>
+                <input type="text" id="reg-name" class="input-field" placeholder="Ej: Martina Gómez" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">WhatsApp *</label>
+                <input type="tel" id="reg-phone" class="input-field" placeholder="+54 9 336..." required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Correo Electrónico *</label>
+              <input type="email" id="reg-email" class="input-field" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Crear Contraseña *</label>
+              <input type="password" id="reg-password" class="input-field" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+              <div class="form-group">
+                <label for="reg-address">Dirección de Envío Predeterminada</label>
+                <input type="text" id="reg-address" class="input-field" placeholder="Calle, Número y Localidad">
+              </div>
+              <div class="form-group">
+                <label for="reg-cp">Cód. Postal</label>
+                <input type="text" id="reg-cp" class="input-field" placeholder="2900">
+              </div>
+            </div>
+            <button type="submit" class="btn-primary-neptune" style="width: 100%; justify-content: center; margin-top: 8px;">
+              <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+              <span>Crear Cuenta y Activar 10% OFF VIP</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW 2: LOGGED IN PROFILE ("MI CUENTA") -->
+        <div id="auth-profile-view" style="display: none;">
+          <div class="profile-hero-card">
+            <div class="profile-avatar-circle" id="profile-avatar-initials">LZ</div>
+            <div class="profile-hero-info">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h4 id="profile-user-name">Lucas Zambiazzo</h4>
+                <span class="vip-member-badge"><i data-lucide="crown" style="width: 12px; height: 12px;"></i> MIEMBRO CLUB VIP</span>
+              </div>
+              <p id="profile-user-email">lucas@neptune.com</p>
+            </div>
+            <button type="button" class="btn-logout-outline" id="btn-logout-user">
+              <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+              <span>Salir</span>
+            </button>
+          </div>
+
+          <!-- EXCLUSIVE OWNER / ADMIN ROLE BANNER (ONLY VISIBLE IF role === 'admin') -->
+          <div id="profile-admin-access-box" style="display: none; margin-bottom: 16px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(90deg, rgba(14, 165, 233, 0.16), rgba(15, 23, 42, 0.92)); border: 1px solid rgba(56, 189, 248, 0.45); align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="width: 34px; height: 34px; border-radius: 9px; background: rgba(56, 189, 248, 0.18); color: #38BDF8; display: inline-flex; align-items: center; justify-content: center;">
+                <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i>
+              </span>
+              <div>
+                <strong style="display: block; font-size: 0.84rem; color: #fff;">Rol Activo: Dueño / Administrador</strong>
+                <span style="font-size: 0.74rem; color: var(--text-muted);">Tu cuenta tiene permisos para gestionar stock, precios y envíos.</span>
+              </div>
+            </div>
+            <a href="admin.html" class="btn-primary-neptune" id="btn-profile-go-admin" style="padding: 8px 14px; font-size: 0.78rem; text-decoration: none;">
+              <i data-lucide="layout-dashboard" style="width: 14px; height: 14px;"></i>
+              <span>Abrir Panel de Dueño ↗</span>
+            </a>
+          </div>
+
+          <!-- Profile Sub-tabs -->
+          <div class="admin-nav-tabs" style="margin-bottom: 16px;">
+            <button type="button" class="admin-tab-btn active" id="prof-tab-orders">
+              <i data-lucide="package" style="width: 15px; height: 15px;"></i>
+              <span>Mis Pedidos</span>
+            </button>
+            <button type="button" class="admin-tab-btn" id="prof-tab-address">
+              <i data-lucide="map-pin" style="width: 15px; height: 15px;"></i>
+              <span>Mis Datos de Envío</span>
+            </button>
+            <button type="button" class="admin-tab-btn" id="prof-tab-vip">
+              <i data-lucide="gift" style="width: 15px; height: 15px;"></i>
+              <span>Beneficios VIP (10% OFF)</span>
+            </button>
+          </div>
+
+          <!-- Sub-view 1: Mis Pedidos -->
+          <div id="prof-view-orders">
+            <div id="prof-orders-list" class="prof-orders-list">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Sub-view 2: Mis Datos de Envío -->
+          <div id="prof-view-address" style="display: none;">
+            <form id="form-update-profile" class="auth-form">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                  <label for="prof-edit-name">Nombre Completo</label>
+                  <input type="text" id="prof-edit-name" class="input-field">
+                </div>
+                <div class="form-group">
+                  <label for="prof-edit-phone">WhatsApp de Contacto</label>
+                  <input type="text" id="prof-edit-phone" class="input-field">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                <div class="form-group">
+                  <label for="prof-edit-address">Dirección de Entrega</label>
+                  <input type="text" id="prof-edit-address" class="input-field">
+                </div>
+                <div class="form-group">
+                  <label for="prof-edit-cp">Código Postal</label>
+                  <input type="text" id="prof-edit-cp" class="input-field">
+                </div>
+              </div>
+              <button type="submit" class="btn-primary-neptune" style="margin-top: 8px;">
+                <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+                <span>Guardar y Sincronizar con mi Checkout</span>
+              </button>
+              <p id="prof-save-feedback" style="font-size: 0.8rem; color: #34D399; margin-top: 8px; display: none;">¡Datos actualizados y aplicados al carrito!</p>
+            </form>
+          </div>
+
+          <!-- Sub-view 3: Beneficios VIP -->
+          <div id="prof-view-vip" style="display: none;">
+            <div class="vip-perk-box">
+              <span class="eyebrow-tag">BENEFICIO EXCLUSIVO MIEMBRO</span>
+              <h4 style="font-size: 1.15rem; margin: 6px 0;">Tenés un 10% OFF adicional activo en toda la tienda</h4>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
+                Acumulable con el 15% OFF por transferencia bancaria y con las 6 cuotas sin interés.
+              </p>
+              <div class="vip-coupon-banner">
+                <code>NEPTUNE10</code>
+                <button type="button" class="btn-primary-neptune" id="btn-apply-vip-from-profile">
+                  <span>Aplicar ahora a mi Bolsa</span>
+                  <i data-lucide="check" style="width: 15px; height: 15px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CLUB NEPTUNE VIP WELCOME POP-UP MODAL (10% OFF LEAD CAPTURE)
+       ========================================================================= -->
+  <div class="modal-overlay" id="vip-club-modal">
+    <div class="vip-modal-card">
+      <button type="button" class="modal-close-static vip-close-corner" id="close-vip-modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="vip-modal-visual">
+        <div class="planet-icon-ring" style="width: 42px; height: 42px;"></div>
+        <span class="vip-discount-giant">10% OFF</span>
+        <span class="eyebrow-tag">NEPTUNE ARCHIVE CLUB — ACCESO VIP</span>
+      </div>
+      <div class="vip-modal-content">
+        <h3>Desbloqueá un 10% OFF en tu Primera Compra</h3>
+        <p>
+          Unite al Club Neptune VIP para recibir acceso anticipado a los próximos Drops numerados y activá tu cupón de descuento inmediato en el checkout.
+        </p>
+
+        <form id="form-vip-subscribe" class="vip-sub-form">
+          <input type="email" id="vip-email-input" class="input-field" placeholder="Ingresá tu correo electrónico..." required>
+          <button type="submit" class="btn-primary-neptune" style="width: 100%; justify-content: center;">
+            <i data-lucide="ticket" style="width: 16px; height: 16px;"></i>
+            <span>Obtener mi Cupón 10% OFF</span>
+          </button>
+        </form>
+
+        <div id="vip-unlocked-box" class="vip-unlocked-box" style="display: none;">
+          <span class="unlocked-label">¡CUPÓN DESBLOQUEADO CON ÉXITO!</span>
+          <div class="unlocked-code-row">
+            <code id="vip-code-display">NEPTUNE10</code>
+            <button type="button" class="btn-primary-neptune" id="btn-apply-vip-modal-code">
+              <i data-lucide="shopping-bag" style="width: 15px; height: 15px;"></i>
+              <span>Aplicar al Carrito Ahora</span>
+            </button>
+          </div>
+        </div>
+
+        <ul class="vip-perks-mini">
+          <li><i data-lucide="check-circle-2"></i> Acumulable con 3 y 6 cuotas sin interés</li>
+          <li><i data-lucide="check-circle-2"></i> Acumulable con el 15% OFF en transferencia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LEGAL POLICIES, RETURNS & TERMS MODAL
+       ===================================================================== -->
+  <div class="modal-overlay" id="legal-policies-modal">
+    <div class="admin-modal-card" style="max-width: 680px; width: 95%;">
+      <div class="admin-modal-header">
+        <div>
+          <span class="eyebrow-tag">INFORMACIÓN OFICIAL — NEPTUNE™ ARCHIVE</span>
+          <h3 id="legal-modal-title" style="font-size: 1.25rem; font-family: var(--font-heading); margin-top: 4px;">Políticas de Cambio, Envíos y Términos Legales</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-legal-modal" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body" style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="auth-tabs-bar" id="legal-tabs-nav">
+          <button type="button" class="auth-tab-btn active" data-legal-tab="cambios">Cambios (30 días)</button>
+          <button type="button" class="auth-tab-btn" data-legal-tab="envios">Envíos y Despachos</button>
+          <button type="button" class="auth-tab-btn" data-legal-tab="terminos">Términos y Comprobantes</button>
+        </div>
+
+        <!-- Tab 1: Cambios -->
+        <div class="legal-tab-content" id="legal-view-cambios" style="display: block;">
+          <div class="legal-info-box">
+            <h5>1. Plazo de 30 Días Corridos para Cambios</h5>
+            <p>Todas las prendas adquiridas en <strong>NEPTUNE™ Streetwear Archive</strong> cuentan con <strong>30 días corridos</strong> desde la recepción del pedido para realizar cambios de talle, color o modelo.</p>
+            <h5>2. Condiciones de las Prendas</h5>
+            <p>La prenda debe encontrarse sin uso, sin lavados, sin olores ni manchas, conservando su <strong>etiqueta colgante original</strong> y bolsa protectora sellada.</p>
+            <h5>3. ¿Cómo gestionar un cambio?</h5>
+            <p>Podés acercarte sin cargo a nuestro <strong>Showroom Oficial</strong> (Galería Central Local 08) presentando tu código de orden <code>#NEP-...</code>, o solicitar el retiro/envío postal por Correo Argentino / Andreani escribiéndonos por WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Envíos -->
+        <div class="legal-tab-content" id="legal-view-envios" style="display: none;">
+          <div class="legal-info-box">
+            <h5>1. Preparación y Despacho en 24 hs Hábiles</h5>
+            <p>Los pedidos con pago acreditado antes de las 15:00 hs se empaquetan y despachan en el día. Recibirás tu código de seguimiento para consultarlo en vivo desde la sección <strong>Envíos</strong> de nuestra barra superior.</p>
+            <h5>2. Modalidades de Entrega</h5>
+            <p>• <strong>Correo Argentino / Andreani a Domicilio:</strong> 3 a 5 días hábiles.<br>
+               • <strong>Punto de Retiro Sucursal:</strong> 2 a 4 días hábiles.<br>
+               • <strong>Moto Flash Express:</strong> Entrega en 24 hs hábiles en zona urbana.<br>
+               • <strong>Envío Bonificado (GRATIS):</strong> En todas las compras superiores a <strong>$95.000</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Términos y Comprobantes -->
+        <div class="legal-tab-content" id="legal-view-terminos" style="display: none;">
+          <div class="legal-info-box">
+            <h5>1. Comprobantes de Orden de Compra</h5>
+            <p>Al finalizar el checkout, el sistema emite automáticamente un <strong>Comprobante de Orden de Compra Interna</strong> con numeración única (<code>#NEP-...</code>). Dicho documento acredita la reserva de stock, garantía de fabricación y derecho de cambio (documento no válido como factura fiscal).</p>
+            <h5>2. Protección de Datos Personales (Ley 25.326)</h5>
+            <p>Los datos ingresados en el checkout y en el Club VIP se utilizan exclusivamente para la logística de entrega y comunicación del estado del pedido. Los pagos con tarjeta son procesados bajo encriptación SSL directamente por la pasarela de pago.</p>
+            <h5>3. Defensa de las y los Consumidores</h5>
+            <p>Conforme a la Ley N° 24.240 de Defensa del Consumidor y la Resolución SCI N° 424/2020, el comprador dispone de 10 días corridos desde la entrega del bien o celebración del contrato para revocar la aceptación mediante el <strong>Botón de Arrepentimiento</strong> disponible en el pie de página.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BOTÓN DE ARREPENTIMIENTO MODAL (RESOLUCIÓN 424/2020)
+       ===================================================================== -->
+  <div class="modal-overlay" id="regret-modal">
+    <div class="admin-modal-card" style="max-width: 540px; width: 95%;">
+      <div class="admin-modal-header">
+        <div>
+          <span class="eyebrow-tag" style="color: #F59E0B;">LEY 24.240 — RESOLUCIÓN 424/2020</span>
+          <h3 style="font-size: 1.25rem; font-family: var(--font-heading); margin-top: 4px;">Botón de Arrepentimiento (Revocación)</h3>
+        </div>
+        <button type="button" class="modal-close-static" id="close-regret-modal" aria-label="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="admin-modal-body">
+        <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+          Tenés derecho a revocar tu compra dentro de los <strong>10 días corridos</strong> desde que recibiste el pedido o realizaste la compra. Completá los datos y el sistema generará tu código de revocación de forma inmediata.
+        </p>
+
+        <form id="form-regret-request" class="auth-form">
+          <div class="form-group">
+            <label for="regret-order-id">Número de Orden *</label>
+            <input type="text" id="regret-order-id" class="input-field" required placeholder="Ej: NEP-261109-3910">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="regret-name">Nombre y Apellido *</label>
+              <input type="text" id="regret-name" class="input-field" required placeholder="Tu nombre completo">
+            </div>
+            <div class="form-group">
+              <label for="regret-contact">Email o WhatsApp *</label>
+              <input type="text" id="regret-contact" class="input-field" required placeholder="Tu email o celular">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regret-reason">Motivo de la Solicitud</label>
+            <select id="regret-reason" class="input-field" style="width: 100%;">
+              <option value="Arrepentimiento de compra (Reembolso total)">Arrepentimiento de compra (Reembolso total)</option>
+              <option value="Cambio de talle o color sin cargo">Prefiero realizar un cambio de talle / modelo</option>
+              <option value="Error al seleccionar medio de pago o envío">Error al cargar los datos del pedido</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary-neptune" style="width: 100%; justify-content: center; margin-top: 8px;">
+            <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
+            <span>Registrar Solicitud de Arrepentimiento</span>
+          </button>
+        </form>
+
+        <div id="regret-success-box" style="display: none; margin-top: 14px; padding: 16px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); text-align: center;">
+          <strong style="color: #34D399; display: block; font-size: 0.95rem; margin-bottom: 4px;">✓ Solicitud Registrada Dentro del Plazo Legal</strong>
+          <span id="regret-code-display" style="display: inline-block; font-family: monospace; font-size: 0.88rem; font-weight: 700; color: #fff; background: rgba(6,11,21,0.8); padding: 5px 12px; border-radius: 6px; margin: 6px 0;">TRÁMITE #REV-0000</span>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 12px;">
+            Nuestro equipo administrativo ya registró la solicitud sobre tu orden para gestionar el reintegro sin costo.
+          </p>
+          <a href="#" id="regret-wa-link" target="_blank" class="btn-checkout-wa" style="text-decoration: none; justify-content: center; padding: 9px 14px; font-size: 0.8rem;">
+            <i data-lucide="message-circle" style="width: 15px; height: 15px;"></i>
+            <span>Enviar Constancia por WhatsApp (Opcional)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-name" style="color: #fff; font-size: 1.45rem; letter-spacing: 0.06em;">NEPTUNE<sup style="color: var(--accent-neptune); font-size: 0.55em;">™</sup></div>
+        <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 10px; max-width: 290px; line-height: 1.6;">
+          Streetwear inspirado en el gigante de hielo y la estética contemporánea. Algodón peinado 280 gsm y frisa pesada 450 gsm.
+        </p>
+      </div>
+      <div>
+        <span class="footer-col-title">Showroom & Pick-up</span>
+        <p style="color: #94A3B8; font-size: 0.83rem; line-height: 1.65;">
+          Galería Central Local 08, Centro<br>
+          Lunes a Sábados de 10:00 a 20:00 hs<br>
+          WhatsApp: +54 9 336 431-2691
+        </p>
+      </div>
+      <div>
+        <span class="footer-col-title">Accesos Rápidos</span>
+        <div class="footer-links-list">
+          <button type="button" class="footer-link-btn" id="footer-btn-track">
+            <i data-lucide="truck"></i>
+            <span>Rastrear mi Pedido en Vivo</span>
+          </button>
+          <button type="button" class="footer-link-btn" id="footer-btn-auth">
+            <i data-lucide="user"></i>
+            <span>Mi Cuenta / Club VIP (10% OFF)</span>
+          </button>
+          <button type="button" class="footer-link-btn" id="footer-btn-size">
+            <i data-lucide="ruler"></i>
+            <span>Guía de Talles Interactiva</span>
+          </button>
+          <button type="button" class="footer-link-btn" id="footer-btn-admin" style="display: none;">
+            <i data-lucide="shield-check"></i>
+            <span>Panel de Control (Modo Dueño ↗)</span>
+          </button>
+        </div>
+      </div>
+      <div>
+        <span class="footer-col-title">Legales & Ayuda</span>
+        <div class="footer-links-list">
+          <button type="button" class="footer-link-btn" id="footer-btn-changes">
+            <i data-lucide="refresh-cw"></i>
+            <span>Políticas de Cambio (30 días)</span>
+          </button>
+          <button type="button" class="footer-link-btn" id="footer-btn-terms">
+            <i data-lucide="file-text"></i>
+            <span>Términos, Envíos y Comprobantes</span>
+          </button>
+          <button type="button" class="btn-regret-footer" id="footer-btn-regret">
+            <i data-lucide="rotate-ccw" style="width: 13px; height: 13px;"></i>
+            <span>Botón de Arrepentimiento</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-legal-bottom">
+      <span>© 2026 NEPTUNE™ Streetwear Archive. Todos los derechos reservados.</span>
+      <span>Defensa de las y los Consumidores (Ley 24.240) • Para reclamos <a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener">ingrese aquí</a>.</span>
+    </div>
+  </footer>
+
+  <!-- SUBTLE CART TOAST NOTIFICATION -->
+  <div class="store-toast" id="store-toast" role="status" aria-live="polite">
+    <div class="store-toast-icon">
+      <i data-lucide="check" style="width: 15px; height: 15px;"></i>
+    </div>
+    <div class="store-toast-copy">
+      <strong id="store-toast-title">Prenda agregada a tu bolsa</strong>
+      <span id="store-toast-sub">Podés seguir viendo prendas o finalizar cuando quieras.</span>
+    </div>
+    <button type="button" class="store-toast-action" id="store-toast-open-cart">Ver bolsa</button>
+    <button type="button" class="store-toast-close" id="store-toast-close" aria-label="Cerrar aviso">
+      <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+    </button>
+  </div>
+
+  <script src="app.js?v=8.5"></script>
+  <script>
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
