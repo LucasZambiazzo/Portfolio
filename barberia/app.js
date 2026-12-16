@@ -53,38 +53,38 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'any',
       name: 'Cualquier Barbero',
-      role: 'Primero Disponible (Recepción General)',
-      img: 'assets/hero_bg.jpg',
+      role: 'Primero disponible',
+      img: 'assets/hero_bg.jpg?v=6',
       whatsapp: '+5493364312691',
       email: 'turnos@zambiazzobarber.com',
-      tags: ['Máxima Flexibilidad', 'Sin Esperas']
+      tags: ['Primero libre', 'Sin esperas']
     },
     {
       id: 'mateo',
       name: 'Mateo',
-      role: 'Especialista en Fades & Crop',
-      img: 'assets/barber_mateo.jpg',
+      role: 'Fades & Corte Urbano',
+      img: 'assets/barber_mateo.jpg?v=6',
       whatsapp: '+5493364312691',
       email: 'mateo@zambiazzobarber.com',
-      tags: ['Fades', 'Degradados', 'Corte Urbano']
+      tags: ['Fades', 'Degradados', 'Crop']
     },
     {
       id: 'lucas',
       name: 'Lucas',
-      role: 'Especialista en Barba & Clásicos',
-      img: 'assets/barber_lucas.jpg',
+      role: 'Clásicos & Barba',
+      img: 'assets/barber_lucas.jpg?v=6',
       whatsapp: '+5493364312691',
       email: 'lucas@zambiazzobarber.com',
-      tags: ['Corte Clásico', 'Toalla Caliente', 'Navaja']
+      tags: ['Corte clásico', 'Toalla caliente', 'Navaja']
     },
     {
       id: 'franco',
       name: 'Franco',
-      role: 'Especialista en Color & Freestyle',
-      img: 'assets/barber_franco.jpg',
+      role: 'Tijera & Color',
+      img: 'assets/barber_franco.jpg?v=6',
       whatsapp: '+5493364312691',
       email: 'franco@zambiazzobarber.com',
-      tags: ['Colorimetría', 'Diseños', 'Tendencias']
+      tags: ['Tijera', 'Colorimetría', 'Texturizado']
     }
   ];
 
@@ -177,24 +177,25 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
   }
 
-  // RENDER SERVICES SECTION CARDS
+  // RENDER SERVICES AS CLEAN BARBERSHOP MENU LIST
   const servicesCardsContainer = document.getElementById('services-cards-container');
   if (servicesCardsContainer) {
     servicesCardsContainer.innerHTML = SERVICES.map(srv => `
-      <div class="service-card ${srv.featured ? 'featured' : ''}">
-        <div>
-          <div class="service-header">
+      <div class="service-row-item">
+        <div class="service-row-left">
+          <div class="service-row-title-line">
             <h3 class="service-name">${srv.name}</h3>
-            <span class="service-price">$${srv.price.toLocaleString('es-AR')}</span>
-          </div>
-          <div class="service-meta">
-            <span><i data-lucide="clock" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i> ${srv.duration}</span>
+            ${srv.featured ? '<span class="service-classic-note">· Clásico de la casa</span>' : ''}
           </div>
           <p class="service-desc">${srv.desc}</p>
+          <span class="service-duration">${srv.duration}</span>
         </div>
-        <button class="btn btn-outline btn-sm select-service-btn" data-id="${srv.id}" style="width: 100%; margin-top: 16px;">
-          Reservar ${srv.name}
-        </button>
+        <div class="service-row-right">
+          <span class="service-price">$${srv.price.toLocaleString('es-AR')}</span>
+          <button type="button" class="service-choose-btn select-service-btn" data-id="${srv.id}">
+            Elegir →
+          </button>
+        </div>
       </div>
     `).join('');
 
@@ -214,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // RENDER BARBERS CARDS SECTION
   const barbersCardsContainer = document.getElementById('barbers-cards-container');
   if (barbersCardsContainer) {
-    // Exclude 'any' from regular barber showcase
     const displayBarbers = BARBERS.filter(b => b.id !== 'any');
     barbersCardsContainer.innerHTML = displayBarbers.map(b => `
       <div class="barber-card">
@@ -224,11 +224,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="barber-info">
           <h3 class="barber-name">${b.name}</h3>
           <p class="barber-role">${b.role}</p>
-          <div class="barber-tags">
-            ${b.tags.map(t => `<span class="tag">${t}</span>`).join('')}
-          </div>
-          <button class="btn btn-outline btn-sm select-barber-btn" data-id="${b.id}" style="width: 100%;">
-            Elegir a ${b.name}
+          <p class="barber-specialties">${b.tags.join(' · ')}</p>
+          <button type="button" class="btn btn-outline btn-sm select-barber-btn" data-id="${b.id}">
+            Reservar con ${b.name}
           </button>
         </div>
       </div>
@@ -872,7 +870,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
           <div class="appointment-item">
             <button class="cancel-btn" data-id="${app.id}">Cancelar Turno</button>
-            <h4 style="font-size: 1.1rem; color: var(--accent-gold);">${app.serviceName}</h4>
+            <h4 style="font-size: 1.05rem; color: var(--accent-forest);">${app.serviceName}</h4>
             <p style="font-size: 0.9rem;"><strong>Barbero:</strong> ${app.barberName}</p>
             <p style="font-size: 0.9rem;"><strong>Fecha:</strong> ${formattedDate} - ${app.slot} hs</p>
             <p style="font-size: 0.85rem; color: var(--text-muted);"><strong>Cliente:</strong> ${app.clientName} (${app.clientPhone})</p>
